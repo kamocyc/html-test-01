@@ -13,8 +13,8 @@
   <style>
     body {
       font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #ffeaf1;
-      color: #4a3540;
+      background-color: #faf5f7;
+      color: #563f4b;
       -webkit-tap-highlight-color: transparent;
     }
     /* スクロールバー非表示 */
@@ -27,10 +27,10 @@
     }
     /* パステルピンクのカスタムシャドウ */
     .shadow-pink-soft {
-      box-shadow: 0 6px 20px -4px rgba(244, 93, 150, 0.12);
+      box-shadow: 0 6px 20px -4px rgba(240, 140, 175, 0.10);
     }
     .shadow-pink-btn {
-      box-shadow: 0 6px 16px -3px rgba(244, 93, 150, 0.35);
+      box-shadow: 0 6px 16px -3px rgba(242, 130, 170, 0.22);
     }
     /* 例文内のタップ可能単語のスタイル */
     .tappable-word {
@@ -39,15 +39,15 @@
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.15s ease;
-      border-bottom: 1.5px dashed #f9a8d4;
+      border-bottom: 1.5px dashed #f5b8d0;
     }
     .tappable-word:hover, .tappable-word:active {
-      background-color: #ffe4ef;
-      color: #db2777;
+      background-color: #fff2f7;
+      color: #c9547e;
     }
     .tappable-word.registered {
-      border-bottom: 2px solid #f45d96;
-      background-color: rgba(255, 228, 239, 0.45);
+      border-bottom: 2px solid #f08cb3;
+      background-color: rgba(255, 240, 246, 0.7);
       font-weight: 700;
     }
     /* ボトムシート・モーダルアニメーション */
@@ -70,18 +70,18 @@
 <body class="flex justify-center min-h-screen">
 
   <!-- スマホフレームコンテナ (最大幅480px) -->
-  <div id="app-container" class="w-full max-w-[480px] bg-[#fff5f8] min-h-screen flex flex-col shadow-2xl relative overflow-hidden border-x border-[#ffd6e4]">
+  <div id="app-container" class="w-full max-w-[480px] bg-[#fffdfd] min-h-screen flex flex-col shadow-xl relative overflow-hidden border-x border-[#f5e1e9]">
 
     <!-- トップヘッダー -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-[#ffd6e4] px-4 py-3 flex items-center justify-between sticky top-0 z-20">
+    <header class="bg-white/95 backdrop-blur-md border-b border-[#f5e1e9] px-4 py-3 flex items-center justify-between sticky top-0 z-20">
       <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-[#ff7aa8] to-[#f45d96] flex items-center justify-center text-white shadow-sm">
+        <div class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-[#f9b4cd] to-[#f287ae] flex items-center justify-center text-white shadow-xs">
           <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
         </div>
         <div>
-          <h1 id="header-title" class="font-black text-base tracking-tight text-[#4a3540] leading-none">ことばもも</h1>
-          <p id="header-voice-badge" class="text-[10px] text-[#b87a93] mt-0.5 flex items-center gap-1">
-            <i data-lucide="volume-2" class="w-2.5 h-2.5 text-[#f45d96]"></i>
+          <h1 id="header-title" class="font-black text-base tracking-tight text-[#563f4b] leading-none">ことばもも</h1>
+          <p id="header-voice-badge" class="text-[10px] text-[#b591a0] mt-0.5 flex items-center gap-1">
+            <i data-lucide="volume-2" class="w-2.5 h-2.5 text-[#e5739d]"></i>
             <span id="active-voice-label">音声準備中...</span>
           </p>
         </div>
@@ -97,43 +97,43 @@
     </main>
 
     <!-- ボトムナビゲーション（学習中以外表示） -->
-    <nav id="bottom-nav" class="bg-white/95 backdrop-blur-md border-t border-[#ffd6e4] px-2 py-2 flex justify-around items-center fixed bottom-0 w-full max-w-[480px] z-20 pb-safe">
-      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#f45d96] transition">
+    <nav id="bottom-nav" class="bg-white/95 backdrop-blur-md border-t border-[#f5e1e9] px-2 py-2 flex justify-around items-center fixed bottom-0 w-full max-w-[480px] z-20 pb-safe">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#e5739d] transition">
         <i data-lucide="home" class="w-5 h-5"></i>
         <span class="text-[11px] font-bold">ホーム</span>
       </button>
-      <button onclick="switchTab('words')" data-tab="words" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#b87a93] hover:text-[#f45d96] transition">
+      <button onclick="switchTab('words')" data-tab="words" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#b591a0] hover:text-[#e5739d] transition">
         <i data-lucide="book-heart" class="w-5 h-5"></i>
         <span class="text-[11px] font-bold">単語帳</span>
       </button>
-      <button onclick="switchTab('import')" data-tab="import" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#b87a93] hover:text-[#f45d96] transition">
+      <button onclick="switchTab('import')" data-tab="import" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#b591a0] hover:text-[#e5739d] transition">
         <i data-lucide="sparkles" class="w-5 h-5"></i>
         <span class="text-[11px] font-bold">データ・設定</span>
       </button>
     </nav>
 
     <!-- 例文タップ辞書ボトムシート -->
-    <div id="dict-modal" class="fixed inset-0 bg-[#4a3540]/40 backdrop-blur-[2px] z-50 hidden flex-col justify-end items-center" onclick="closeDictModal(event)">
-      <div class="w-full max-w-[480px] bg-white rounded-t-3xl p-5 shadow-2xl border-t border-[#ffd6e4] animate-slide-up" onclick="event.stopPropagation()">
-        <div class="w-10 h-1.5 bg-[#ffd6e4] rounded-full mx-auto mb-4"></div>
+    <div id="dict-modal" class="fixed inset-0 bg-[#563f4b]/30 backdrop-blur-[2px] z-50 hidden flex-col justify-end items-center" onclick="closeDictModal(event)">
+      <div class="w-full max-w-[480px] bg-white rounded-t-3xl p-5 shadow-2xl border-t border-[#f5e1e9] animate-slide-up" onclick="event.stopPropagation()">
+        <div class="w-10 h-1.5 bg-[#f5e1e9] rounded-full mx-auto mb-4"></div>
         <div id="dict-modal-content"></div>
-        <button onclick="closeDictModal()" class="mt-5 w-full py-3 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#9e476b] font-bold rounded-full text-sm transition">
+        <button onclick="closeDictModal()" class="mt-5 w-full py-3 bg-[#fff6f9] hover:bg-[#ffebf2] text-[#9c637a] border border-[#f5dce6] font-bold rounded-full text-sm transition">
           とじる
         </button>
       </div>
     </div>
 
     <!-- 単語詳細＆メモ編集モーダル -->
-    <div id="detail-modal" class="fixed inset-0 bg-[#4a3540]/45 backdrop-blur-[2px] z-40 hidden flex-col justify-end items-center" onclick="closeDetailModal(event)">
-      <div class="w-full max-w-[480px] bg-[#fff5f8] rounded-t-3xl max-h-[88vh] flex flex-col shadow-2xl border-t border-[#ffd6e4] animate-slide-up" onclick="event.stopPropagation()">
-        <div class="p-4 pb-2 bg-white rounded-t-3xl border-b border-[#ffd6e4] shrink-0">
-          <div class="w-10 h-1.5 bg-[#ffd6e4] rounded-full mx-auto mb-3"></div>
+    <div id="detail-modal" class="fixed inset-0 bg-[#563f4b]/35 backdrop-blur-[2px] z-40 hidden flex-col justify-end items-center" onclick="closeDetailModal(event)">
+      <div class="w-full max-w-[480px] bg-[#fffdfd] rounded-t-3xl max-h-[88vh] flex flex-col shadow-2xl border-t border-[#f5e1e9] animate-slide-up" onclick="event.stopPropagation()">
+        <div class="p-4 pb-2 bg-white rounded-t-3xl border-b border-[#f5e1e9] shrink-0">
+          <div class="w-10 h-1.5 bg-[#f5e1e9] rounded-full mx-auto mb-3"></div>
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#f45d96] flex items-center gap-1">
+            <span class="text-xs font-bold text-[#c9547e] flex items-center gap-1">
               <i data-lucide="book-open-check" class="w-4 h-4"></i>
               単語のすべての詳細
             </span>
-            <button onclick="closeDetailModal()" class="p-1.5 rounded-full bg-[#ffeaf1] text-[#9e476b] hover:bg-[#ffd6e4]">
+            <button onclick="closeDetailModal()" class="p-1.5 rounded-full bg-[#fff6f9] text-[#9c637a] hover:bg-[#ffebf2]">
               <i data-lucide="x" class="w-4 h-4"></i>
             </button>
           </div>
@@ -143,19 +143,19 @@
     </div>
 
     <!-- 音声設定モーダル -->
-    <div id="voice-modal" class="fixed inset-0 bg-[#4a3540]/45 backdrop-blur-[2px] z-50 hidden flex-col justify-end items-center" onclick="closeVoiceModal(event)">
-      <div class="w-full max-w-[480px] bg-white rounded-t-3xl p-5 shadow-2xl border-t border-[#ffd6e4] animate-slide-up" onclick="event.stopPropagation()">
-        <div class="w-10 h-1.5 bg-[#ffd6e4] rounded-full mx-auto mb-4"></div>
+    <div id="voice-modal" class="fixed inset-0 bg-[#563f4b]/35 backdrop-blur-[2px] z-50 hidden flex-col justify-end items-center" onclick="closeVoiceModal(event)">
+      <div class="w-full max-w-[480px] bg-white rounded-t-3xl p-5 shadow-2xl border-t border-[#f5e1e9] animate-slide-up" onclick="event.stopPropagation()">
+        <div class="w-10 h-1.5 bg-[#f5e1e9] rounded-full mx-auto mb-4"></div>
         <div id="voice-modal-content"></div>
-        <button onclick="closeVoiceModal()" class="mt-4 w-full py-3 bg-[#f45d96] text-white font-bold rounded-full text-sm shadow-pink-btn transition">
+        <button onclick="closeVoiceModal()" class="mt-4 w-full py-3 bg-[#f287ae] hover:bg-[#ea749f] text-white font-bold rounded-full text-sm shadow-pink-btn transition">
           完了
         </button>
       </div>
     </div>
 
     <!-- トースト通知 -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-[#4a3540]/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 whitespace-nowrap">
-      <i data-lucide="heart" class="w-3.5 h-3.5 text-[#ff7aa8] fill-current"></i>
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-[#563f4b]/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="heart" class="w-3.5 h-3.5 text-[#f9a8c6] fill-current"></i>
       <span id="toast-msg">メッセージ</span>
     </div>
 
@@ -170,6 +170,8 @@
 
     // 間隔反復のステップ（日数）
     const SRS_INTERVALS = [0, 1, 3, 7, 14, 30];
+    // ジャンル・タグ指定学習の1回あたり最大出題数
+    const CUSTOM_STUDY_MAX_BATCH = 10;
 
     const SAMPLE_WORDS = [
       {
@@ -606,31 +608,92 @@
     // ==========================================
     // 5. 優先度計算 & 抽出ロジック
     // ==========================================
+    function getNextReviewTime(word) {
+      const val = word && word.nextReviewDate;
+      if (typeof val === 'number' && !Number.isNaN(val)) return val;
+      if (typeof val === 'string' && val.trim() !== '') {
+        const parsed = Date.parse(val);
+        if (!Number.isNaN(parsed)) return parsed;
+      }
+      return 0;
+    }
+
+    function getWordStudyStatusInfo(word, now = Date.now()) {
+      const status = word && word.status ? word.status : 'new';
+      const isNew = status === 'new';
+      const isDue = !isNew && getNextReviewTime(word) <= now;
+      const labels = { new: '未学習', learning: '学習中', mastered: '習得済' };
+      const styles = {
+        new: 'bg-white border border-[#f2dce5] text-[#9c7686]',
+        learning: 'bg-[#fffaf2] border border-[#fde4be] text-[#c7752a]',
+        mastered: 'bg-[#fff6fa] border border-[#f5d0e0] text-[#c9547e]'
+      };
+      return {
+        status,
+        isNew,
+        isDue,
+        label: labels[status] || '未学習',
+        badgeClass: styles[status] || styles.new
+      };
+    }
+
     // 期限が来ていなくても優先度が高い順に並べ替える
     function getPrioritySortedWords() {
       const now = Date.now();
       return [...state.words].sort((a, b) => {
-        const aDue = (a.nextReviewDate || 0) <= now;
-        const bDue = (b.nextReviewDate || 0) <= now;
+        const aTime = getNextReviewTime(a);
+        const bTime = getNextReviewTime(b);
+        const aDue = aTime <= now;
+        const bDue = bTime <= now;
 
         // 1. 期限到来済みを最優先（期限が古い順）
         if (aDue && !bDue) return -1;
         if (!aDue && bDue) return 1;
         if (aDue && bDue) {
-          return (a.nextReviewDate || 0) - (b.nextReviewDate || 0);
+          return aTime - bTime;
         }
 
         // 2. 期限未到来の場合：復習間隔が短い(定着度が低い)ものを優先し、次に次回予定が近い順
         const intervalDiff = (a.intervalIndex || 0) - (b.intervalIndex || 0);
         if (intervalDiff !== 0) return intervalDiff;
 
-        return (a.nextReviewDate || 0) - (b.nextReviewDate || 0);
+        return aTime - bTime;
       });
+    }
+
+    // ジャンル・タグ指定学習用：未学習 → 復習必要(期限到来) → 期限前の順に優先ソート
+    function sortCustomStudyWords(words) {
+      const now = Date.now();
+      const getTier = (w) => {
+        const info = getWordStudyStatusInfo(w, now);
+        if (info.isNew) return 0;
+        if (info.isDue) return 1;
+        return 2;
+      };
+
+      // 同順位内の並びが偏らないよう先にシャッフルしてから安定ソート
+      return [...words]
+        .sort(() => Math.random() - 0.5)
+        .sort((a, b) => {
+          const tierA = getTier(a);
+          const tierB = getTier(b);
+          if (tierA !== tierB) return tierA - tierB;
+
+          if (tierA === 1) {
+            return getNextReviewTime(a) - getNextReviewTime(b);
+          }
+          if (tierA === 2) {
+            const intervalDiff = (a.intervalIndex || 0) - (b.intervalIndex || 0);
+            if (intervalDiff !== 0) return intervalDiff;
+            return getNextReviewTime(a) - getNextReviewTime(b);
+          }
+          return 0;
+        });
     }
 
     function getOverdueCount() {
       const now = Date.now();
-      return state.words.filter(w => (w.nextReviewDate || 0) <= now).length;
+      return state.words.filter(w => getNextReviewTime(w) <= now).length;
     }
 
     function getFilteredCustomWords() {
@@ -660,11 +723,11 @@
         bottomNav.classList.remove('hidden');
         document.querySelectorAll('.nav-btn').forEach(btn => {
           if (btn.dataset.tab === tab) {
-            btn.classList.remove('text-[#b87a93]');
-            btn.classList.add('text-[#f45d96]');
+            btn.classList.remove('text-[#b591a0]');
+            btn.classList.add('text-[#e5739d]');
           } else {
-            btn.classList.add('text-[#b87a93]');
-            btn.classList.remove('text-[#f45d96]');
+            btn.classList.add('text-[#b591a0]');
+            btn.classList.remove('text-[#e5739d]');
           }
         });
       }
@@ -681,18 +744,18 @@
       if (state.currentTab === 'study') {
         headerTitle.textContent = state.session.type === 'priority' ? '優先度順レビュー' : 'ジャンル・タグ学習';
         headerActions.innerHTML = `
-          <button onclick="openVoiceModal()" class="p-2 rounded-full bg-[#ffeaf1] text-[#f45d96] hover:bg-[#ffd6e4]" title="音声設定">
+          <button onclick="openVoiceModal()" class="p-2 rounded-full bg-[#fff6f9] border border-[#f5e1e9] text-[#e5739d] hover:bg-[#ffebf2]" title="音声設定">
             <i data-lucide="settings-2" class="w-4 h-4"></i>
           </button>
-          <button onclick="exitStudy()" class="text-xs font-bold text-[#9e476b] bg-[#ffeaf1] hover:bg-[#ffd6e4] px-3 py-1.5 rounded-full flex items-center gap-1">
+          <button onclick="exitStudy()" class="text-xs font-bold text-[#9c637a] bg-[#fff6f9] border border-[#f5e1e9] hover:bg-[#ffebf2] px-3 py-1.5 rounded-full flex items-center gap-1">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>終了
           </button>
         `;
       } else {
         headerTitle.textContent = 'ことばもも';
         headerActions.innerHTML = `
-          <button onclick="openVoiceModal()" class="text-[11px] font-bold text-[#9e476b] bg-[#ffeaf1] hover:bg-[#ffd6e4] px-2.5 py-1.5 rounded-full flex items-center gap-1 transition">
-            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+          <button onclick="openVoiceModal()" class="text-[11px] font-bold text-[#9c637a] bg-[#fff6f9] border border-[#f5e1e9] hover:bg-[#ffebf2] px-2.5 py-1.5 rounded-full flex items-center gap-1 transition">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#e5739d]"></i>
             <span>音声設定</span>
           </button>
         `;
@@ -734,36 +797,36 @@
       return `
         <div class="space-y-4 animate-card">
           <!-- 学習進捗ミニカード -->
-          <div class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#ffd6e4] flex items-center justify-between">
+          <div class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#f5e1e9] flex items-center justify-between">
             <div>
-              <p class="text-[11px] text-[#b87a93] font-bold">マイ韓国語単語帳</p>
-              <p class="text-2xl font-black text-[#4a3540]">${state.words.length}<span class="text-xs font-bold text-[#b87a93] ml-1">語</span></p>
+              <p class="text-[11px] text-[#b591a0] font-bold">マイ韓国語単語帳</p>
+              <p class="text-2xl font-black text-[#563f4b]">${state.words.length}<span class="text-xs font-bold text-[#b591a0] ml-1">語</span></p>
             </div>
             <div class="flex gap-1.5 text-center">
-              <div class="bg-[#fff5f8] border border-[#ffe4ef] px-2.5 py-1.5 rounded-2xl">
-                <span class="block text-[10px] font-bold text-[#b87a93]">未学習</span>
+              <div class="bg-[#fffcfd] border border-[#f2dce5] px-2.5 py-1.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-[#9c7686]">未学習</span>
                 <span class="font-black text-sm text-[#6d4c5b]">${newCount}</span>
               </div>
-              <div class="bg-[#fff7ed] border border-[#ffedd5] px-2.5 py-1.5 rounded-2xl">
-                <span class="block text-[10px] font-bold text-[#ea580c]">学習中</span>
-                <span class="font-black text-sm text-[#ea580c]">${learningCount}</span>
+              <div class="bg-[#fffaf2] border border-[#fde4be] px-2.5 py-1.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-[#c7752a]">学習中</span>
+                <span class="font-black text-sm text-[#c7752a]">${learningCount}</span>
               </div>
-              <div class="bg-[#fdf2f8] border border-[#fbcfe8] px-2.5 py-1.5 rounded-2xl">
-                <span class="block text-[10px] font-bold text-[#db2777]">習得済</span>
-                <span class="font-black text-sm text-[#db2777]">${masteredCount}</span>
+              <div class="bg-[#fff6fa] border border-[#f5d0e0] px-2.5 py-1.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-[#c9547e]">習得済</span>
+                <span class="font-black text-sm text-[#c9547e]">${masteredCount}</span>
               </div>
             </div>
           </div>
 
           <!-- 出題スタイル設定カード -->
-          <div class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#ffd6e4] space-y-3">
+          <div class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#f5e1e9] space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5 text-xs font-black text-[#6d4c5b]">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#e5739d]"></i>
                 <span>出題モード設定</span>
               </div>
               ${locked ? `
-                <span class="text-[10px] font-bold bg-[#ffeaf1] text-[#db2777] px-2 py-0.5 rounded-full flex items-center gap-1">
+                <span class="text-[10px] font-bold bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] px-2 py-0.5 rounded-full flex items-center gap-1">
                   <i data-lucide="lock" class="w-2.5 h-2.5"></i>意味→単語 固定
                 </span>
               ` : ''}
@@ -777,7 +840,7 @@
                 { id: 'typing', label: '入力', icon: 'keyboard' },
                 { id: 'listening', label: '音声', icon: 'headphones' }
               ].map(m => `
-                <button onclick="setStudyMode('${m.id}')" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border-2 text-xs font-bold transition ${state.studyConfig.mode === m.id ? 'border-[#f45d96] bg-[#ffeaf1] text-[#db2777]' : 'border-[#ffe4ef] bg-[#fff9fb] text-[#9e7386] hover:bg-[#ffeaf1]/50'}">
+                <button onclick="setStudyMode('${m.id}')" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border-2 text-xs font-bold transition ${state.studyConfig.mode === m.id ? 'border-[#f094b7] bg-[#fff5f8] text-[#c9547e]' : 'border-[#f5e1e9] bg-white text-[#9c7686] hover:bg-[#fff9fb]'}">
                   <i data-lucide="${m.icon}" class="w-4 h-4 mb-1"></i>
                   <span>${m.label}</span>
                 </button>
@@ -786,16 +849,16 @@
             
             <!-- 出題方向（入力・音声時はロック表示） -->
             ${locked ? `
-              <div class="bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl py-2 px-3 text-center text-xs font-bold text-[#9e476b] flex items-center justify-center gap-1.5">
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+              <div class="bg-[#fff9fb] border border-[#f5e1e9] rounded-2xl py-2 px-3 text-center text-xs font-bold text-[#9c637a] flex items-center justify-center gap-1.5">
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#e5739d]"></i>
                 <span>${state.studyConfig.mode === 'listening' ? '音声（タグヒント付） → 韓国語単語' : '日本語の意味 → 韓国語単語を入力'}</span>
               </div>
             ` : `
-              <div class="grid grid-cols-2 gap-1.5 bg-[#ffeaf1] p-1 rounded-2xl">
-                <button onclick="setDirection('front-to-back')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${effectiveDir === 'front-to-back' ? 'bg-white text-[#db2777] shadow-xs' : 'text-[#9e7386]'}">
+              <div class="grid grid-cols-2 gap-1.5 bg-[#fff6f9] border border-[#f5e1e9] p-1 rounded-2xl">
+                <button onclick="setDirection('front-to-back')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${effectiveDir === 'front-to-back' ? 'bg-white text-[#c9547e] shadow-2xs' : 'text-[#9c7686]'}">
                   表 → 裏 (韓国語→意味)
                 </button>
-                <button onclick="setDirection('back-to-front')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${effectiveDir === 'back-to-front' ? 'bg-white text-[#db2777] shadow-xs' : 'text-[#9e7386]'}">
+                <button onclick="setDirection('back-to-front')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${effectiveDir === 'back-to-front' ? 'bg-white text-[#c9547e] shadow-2xs' : 'text-[#9c7686]'}">
                   裏 → 表 (意味→韓国語)
                 </button>
               </div>
@@ -803,31 +866,31 @@
           </div>
 
           <!-- モード1: 優先度順・復習モード（期限前でもいつでも復習OK） -->
-          <div class="bg-gradient-to-br from-[#ff85b3] via-[#f45d96] to-[#e04882] rounded-3xl p-5 text-white shadow-pink-btn relative overflow-hidden">
+          <div class="bg-gradient-to-br from-[#ffffff] via-[#fff5f9] to-[#ffebf2] rounded-3xl p-5 text-[#563f4b] shadow-pink-soft border border-[#f5dce6] relative overflow-hidden">
             <div class="relative z-10">
               <div class="flex items-center justify-between mb-1">
-                <span class="bg-white/25 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                  <i data-lucide="flame" class="w-3 h-3"></i>
+                <span class="bg-white border border-[#f5dce6] text-[#c9547e] text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <i data-lucide="flame" class="w-3 h-3 text-[#e5739d]"></i>
                   優先度順・間隔反復
                 </span>
-                <select onchange="updateBatchSize(this.value)" class="bg-white/20 text-white text-[11px] font-bold rounded-full px-2.5 py-1 border border-white/30 focus:outline-none">
+                <select onchange="updateBatchSize(this.value)" class="bg-white text-[#7a5263] text-[11px] font-bold rounded-full px-2.5 py-1 border border-[#f5dce6] focus:outline-none">
                   <option value="5" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 5 ? 'selected' : ''}>5問ずつ</option>
                   <option value="10" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 10 ? 'selected' : ''}>10問ずつ</option>
                   <option value="20" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 20 ? 'selected' : ''}>20問ずつ</option>
                   <option value="9999" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 9999 ? 'selected' : ''}>全単語</option>
                 </select>
               </div>
-              <h2 class="text-lg font-black mt-1.5">優先度の高い順から復習</h2>
-              <p class="text-xs text-pink-50 mt-0.5 leading-relaxed">
+              <h2 class="text-lg font-black mt-1.5 text-[#563f4b]">優先度の高い順から復習</h2>
+              <p class="text-xs text-[#8c6777] mt-0.5 leading-relaxed">
                 期限が来た単語はもちろん、期限前でも定着度が低い順にいつでも復習できます♪
               </p>
               
               <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="bg-white/15 rounded-2xl px-3 py-1.5">
-                  <span class="block text-[10px] text-pink-100">期限到来中</span>
-                  <span class="text-xl font-black">${overdueCount}<span class="text-xs font-bold ml-0.5">語</span></span>
+                <div class="bg-white/95 border border-[#f5dce6] rounded-2xl px-3.5 py-1.5">
+                  <span class="block text-[10px] text-[#b591a0] font-bold">期限到来中</span>
+                  <span class="text-xl font-black text-[#c9547e]">${overdueCount}<span class="text-xs font-bold ml-0.5">語</span></span>
                 </div>
-                <button onclick="startSession('priority')" ${state.words.length === 0 ? 'disabled' : ''} class="bg-white text-[#db2777] disabled:bg-white/50 font-black text-sm px-5 py-3.5 rounded-full shadow-md active:scale-95 transition flex items-center gap-1.5">
+                <button onclick="startSession('priority')" ${state.words.length === 0 ? 'disabled' : ''} class="bg-[#f287ae] hover:bg-[#ea749f] disabled:bg-[#f3dce4] disabled:text-[#b591a0] text-white font-black text-sm px-5 py-3.5 rounded-full shadow-pink-btn active:scale-95 transition flex items-center gap-1.5">
                   <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                   <span>復習スタート</span>
                 </button>
@@ -836,19 +899,19 @@
           </div>
 
           <!-- モード2: ジャンル・タグ指定モード -->
-          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] space-y-4">
+          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#f5e1e9] space-y-4">
             <div>
-              <h2 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
-                <i data-lucide="filter" class="w-4 h-4 text-[#f45d96]"></i>
+              <h2 class="text-base font-black text-[#563f4b] flex items-center gap-1.5">
+                <i data-lucide="filter" class="w-4 h-4 text-[#e5739d]"></i>
                 ジャンル・タグ指定学習
               </h2>
-              <p class="text-xs text-[#b87a93] mt-0.5">好きなテーマや学習状態で絞り込んで特訓</p>
+              <p class="text-xs text-[#b591a0] mt-0.5">好きなテーマや学習状態で絞り込んで特訓（最大${CUSTOM_STUDY_MAX_BATCH}問ずつ）</p>
             </div>
 
             <!-- ジャンル選択 -->
             <div>
-              <label class="block text-[11px] font-bold text-[#9e7386] mb-1.5">ジャンル</label>
-              <select onchange="updateFilterGenre(this.value)" class="w-full bg-[#fff5f8] border border-[#ffd6e4] text-[#4a3540] text-sm rounded-2xl px-3.5 py-2.5 font-bold focus:outline-none focus:border-[#f45d96]">
+              <label class="block text-[11px] font-bold text-[#9c7686] mb-1.5">ジャンル</label>
+              <select onchange="updateFilterGenre(this.value)" class="w-full bg-[#fffcfd] border border-[#f5e1e9] text-[#563f4b] text-sm rounded-2xl px-3.5 py-2.5 font-bold focus:outline-none focus:border-[#f094b7]">
                 <option value="ALL" ${state.filter.genre === 'ALL' ? 'selected' : ''}>すべてのジャンル</option>
                 ${genres.map(g => `<option value="${escapeHtml(g)}" ${state.filter.genre === g ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
               </select>
@@ -856,7 +919,7 @@
 
             <!-- 学習状態フィルタ -->
             <div>
-              <label class="block text-[11px] font-bold text-[#9e7386] mb-1.5">学習状態</label>
+              <label class="block text-[11px] font-bold text-[#9c7686] mb-1.5">学習状態</label>
               <div class="grid grid-cols-4 gap-1.5">
                 ${[
                   { id: 'ALL', label: 'すべて' },
@@ -864,7 +927,7 @@
                   { id: 'learning', label: '学習中' },
                   { id: 'mastered', label: '習得済' }
                 ].map(st => `
-                  <button onclick="updateFilterStatus('${st.id}')" class="py-1.5 rounded-full text-xs font-bold transition ${state.filter.status === st.id ? 'bg-[#f45d96] text-white shadow-xs' : 'bg-[#fff5f8] text-[#9e7386] border border-[#ffd6e4]'}">
+                  <button onclick="updateFilterStatus('${st.id}')" class="py-1.5 rounded-full text-xs font-bold transition ${state.filter.status === st.id ? 'bg-[#f287ae] text-white shadow-2xs' : 'bg-white text-[#9c7686] border border-[#f5e1e9] hover:bg-[#fff9fb]'}">
                     ${st.label}
                   </button>
                 `).join('')}
@@ -874,12 +937,12 @@
             <!-- タグ複数選択 -->
             ${availableTags.length > 0 ? `
               <div>
-                <label class="block text-[11px] font-bold text-[#9e7386] mb-1.5">タグ絞り込み（複数選択OK）</label>
+                <label class="block text-[11px] font-bold text-[#9c7686] mb-1.5">タグ絞り込み（複数選択OK）</label>
                 <div class="flex flex-wrap gap-1.5">
                   ${availableTags.map(tag => {
                     const isSelected = state.filter.tags.includes(tag);
                     return `
-                      <button onclick="toggleFilterTag('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-bold transition ${isSelected ? 'bg-[#db2777] text-white shadow-xs' : 'bg-[#ffeaf1] text-[#9e476b] hover:bg-[#ffd6e4]'}">
+                      <button onclick="toggleFilterTag('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-bold transition ${isSelected ? 'bg-[#f287ae] text-white shadow-2xs' : 'bg-[#fff6f9] border border-[#f5e1e9] text-[#9c637a] hover:bg-[#ffebf2]'}">
                         #${escapeHtml(tag)}
                       </button>
                     `;
@@ -888,10 +951,10 @@
               </div>
             ` : ''}
 
-            <div class="pt-2 border-t border-[#ffe4ef] flex items-center justify-between">
-              <span class="text-xs font-bold text-[#9e7386]">対象: <strong class="text-[#db2777] text-sm">${customWords.length}</strong> 語</span>
-              <button onclick="startSession('custom')" ${customWords.length === 0 ? 'disabled' : ''} class="bg-[#4a3540] hover:bg-[#36252e] disabled:bg-[#f3dce4] disabled:text-[#b87a93] text-white font-bold text-sm px-5 py-3 rounded-full transition active:scale-95 flex items-center gap-1.5">
-                <i data-lucide="sparkles" class="w-4 h-4 text-[#ff9ec1]"></i>
+            <div class="pt-2 border-t border-[#f5e1e9] flex items-center justify-between">
+              <span class="text-xs font-bold text-[#9c7686]">対象: <strong class="text-[#c9547e] text-sm">${customWords.length}</strong> 語${customWords.length > CUSTOM_STUDY_MAX_BATCH ? ` <span class="text-[11px] text-[#b591a0]">(今回 ${CUSTOM_STUDY_MAX_BATCH}問)</span>` : ''}</span>
+              <button onclick="startSession('custom')" ${customWords.length === 0 ? 'disabled' : ''} class="bg-[#f287ae] hover:bg-[#ea749f] disabled:bg-[#f3dce4] disabled:text-[#b591a0] text-white font-bold text-sm px-5 py-3 rounded-full shadow-pink-btn transition active:scale-95 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
                 <span>この条件で学習</span>
               </button>
             </div>
@@ -935,7 +998,7 @@
         const sorted = getPrioritySortedWords();
         targetWords = sorted.slice(0, state.studyConfig.reviewBatchSize);
       } else {
-        targetWords = [...getFilteredCustomWords()].sort(() => Math.random() - 0.5);
+        targetWords = sortCustomStudyWords(getFilteredCustomWords()).slice(0, CUSTOM_STUDY_MAX_BATCH);
       }
 
       if (targetWords.length === 0) {
@@ -1001,6 +1064,26 @@
       }
     }
 
+    function renderStudyWordStatus(word) {
+      const info = getWordStudyStatusInfo(word);
+      const reps = word.repetitions || 0;
+      return `
+        <div class="w-full flex flex-wrap items-center justify-center gap-1.5 mb-2.5">
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${info.badgeClass}">${info.label}</span>
+          ${info.isDue ? `
+            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff5f6] border border-[#f8c8d0] text-[#d6455d] flex items-center gap-1">
+              <i data-lucide="clock" class="w-2.5 h-2.5"></i>復習必要
+            </span>
+          ` : ''}
+          ${!info.isNew ? `
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-[#f2e2e8] text-[#9c7686]">
+              連続${reps}回
+            </span>
+          ` : ''}
+        </div>
+      `;
+    }
+
     function renderStudyView() {
       const { queue, currentIndex, isAnswered } = state.session;
 
@@ -1008,12 +1091,12 @@
       if (currentIndex >= queue.length) {
         return `
           <div class="flex flex-col items-center justify-center min-h-[75vh] text-center px-4 animate-card">
-            <div class="w-20 h-20 bg-[#ffeaf1] text-[#f45d96] rounded-full flex items-center justify-center mb-5 shadow-inner border border-[#ffd6e4]">
+            <div class="w-20 h-20 bg-[#fff6f9] text-[#e5739d] rounded-full flex items-center justify-center mb-5 shadow-inner border border-[#f5dce6]">
               <i data-lucide="party-popper" class="w-10 h-10"></i>
             </div>
-            <h2 class="text-2xl font-black text-[#4a3540]">おつかれさまでした！</h2>
-            <p class="text-xs font-bold text-[#9e7386] mt-2">今回の学習セッションをすべて完了しました♪</p>
-            <button onclick="exitStudy()" class="mt-8 w-full max-w-xs bg-[#f45d96] hover:bg-[#e04882] text-white font-black py-4 rounded-full shadow-pink-btn transition active:scale-95">
+            <h2 class="text-2xl font-black text-[#563f4b]">おつかれさまでした！</h2>
+            <p class="text-xs font-bold text-[#9c7686] mt-2">今回の学習セッションをすべて完了しました♪</p>
+            <button onclick="exitStudy()" class="mt-8 w-full max-w-xs bg-[#f287ae] hover:bg-[#ea749f] text-white font-black py-4 rounded-full shadow-pink-btn transition active:scale-95">
               ホームに戻る
             </button>
           </div>
@@ -1034,38 +1117,40 @@
       const questionText = isFrontToBack ? word.front : word.back;
       const answerText = isFrontToBack ? word.back : word.front;
 
+      const isForcedIncorrect = mode !== 'card' && state.session.isCorrect === false;
+
       return `
         <div class="flex flex-col min-h-[calc(100vh-76px)] justify-between pb-4 animate-card">
           <!-- 上部：プログレスバー＆モード切替バー -->
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between text-xs font-bold text-[#9e7386]">
+            <div class="flex items-center justify-between text-xs font-bold text-[#9c7686]">
               <span>問題 ${currentIndex + 1} / ${queue.length}</span>
-              <span class="bg-[#ffeaf1] text-[#db2777] px-2.5 py-0.5 rounded-full text-[11px]">${escapeHtml(word.genre || '未分類')}</span>
+              <span class="bg-white border border-[#f5dce6] text-[#c9547e] px-2.5 py-0.5 rounded-full text-[11px]">${escapeHtml(word.genre || '未分類')}</span>
             </div>
-            <div class="w-full bg-[#ffd6e4] h-2 rounded-full overflow-hidden">
-              <div class="bg-gradient-to-r from-[#ff85b3] to-[#f45d96] h-full transition-all duration-300 rounded-full" style="width: ${progressPercent}%"></div>
+            <div class="w-full bg-[#f5e1e9] h-2 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-[#f7b2cb] to-[#f287ae] h-full transition-all duration-300 rounded-full" style="width: ${progressPercent}%"></div>
             </div>
 
             <!-- 学習中モード・方向ミニ切替バー -->
             <div class="flex items-center justify-between gap-1 pt-1">
               ${locked ? `
-                <span class="text-[10px] font-bold bg-[#ffeaf1] text-[#db2777] px-2.5 py-1 rounded-full flex items-center gap-1">
+                <span class="text-[10px] font-bold bg-white border border-[#f5dce6] text-[#c9547e] px-2.5 py-1 rounded-full flex items-center gap-1">
                   <i data-lucide="lock" class="w-2.5 h-2.5"></i>意味→単語
                 </span>
               ` : `
-                <button onclick="setDirection('${isFrontToBack ? 'back-to-front' : 'front-to-back'}')" class="text-[11px] font-bold bg-white border border-[#ffd6e4] text-[#9e476b] px-2.5 py-1 rounded-full flex items-center gap-1">
-                  <i data-lucide="arrow-left-right" class="w-3 h-3 text-[#f45d96]"></i>
+                <button onclick="setDirection('${isFrontToBack ? 'back-to-front' : 'front-to-back'}')" class="text-[11px] font-bold bg-white border border-[#f5e1e9] text-[#9c637a] px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <i data-lucide="arrow-left-right" class="w-3 h-3 text-[#e5739d]"></i>
                   ${isFrontToBack ? '表→裏' : '裏→表'}
                 </button>
               `}
-              <div class="flex gap-1 bg-[#ffeaf1] p-0.5 rounded-full">
+              <div class="flex gap-1 bg-[#fff6f9] border border-[#f5e1e9] p-0.5 rounded-full">
                 ${[
                   { id: 'card', label: 'カード' },
                   { id: 'choice', label: '4択' },
                   { id: 'typing', label: '入力' },
                   { id: 'listening', label: '音声' }
                 ].map(m => `
-                  <button onclick="setStudyMode('${m.id}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold transition ${mode === m.id ? 'bg-white text-[#db2777] shadow-2xs' : 'text-[#9e7386]'}">
+                  <button onclick="setStudyMode('${m.id}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold transition ${mode === m.id ? 'bg-white text-[#c9547e] shadow-2xs' : 'text-[#9c7686]'}">
                     ${m.label}
                   </button>
                 `).join('')}
@@ -1075,30 +1160,30 @@
 
           <!-- 中央：問題カードエリア -->
           <div class="my-3 flex-1 flex flex-col justify-center">
-            <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] flex flex-col items-center text-center relative">
-              
+            <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#f5e1e9] flex flex-col items-center text-center relative">
+              ${renderStudyWordStatus(word)}
               <!-- 出題表示部分 -->
               ${mode === 'listening' && !isAnswered ? `
                 <div class="py-4 flex flex-col items-center w-full">
-                  <span class="text-[10px] font-black tracking-wider px-3 py-0.5 rounded-full bg-[#ffeaf1] text-[#db2777] mb-3">
+                  <span class="text-[10px] font-black tracking-wider px-3 py-0.5 rounded-full bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] mb-3">
                     リスニング（意味・単語を思い浮かべよう）
                   </span>
-                  <button onclick="speakText('${escapeAttr(word.front)}')" class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#ff85b3] to-[#f45d96] text-white flex items-center justify-center shadow-pink-btn transition active:scale-90 mb-3">
+                  <button onclick="speakText('${escapeAttr(word.front)}')" class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#f7b2cb] to-[#f287ae] text-white flex items-center justify-center shadow-pink-btn transition active:scale-90 mb-3">
                     <i data-lucide="volume-2" class="w-9 h-9"></i>
                   </button>
-                  <p class="text-xs font-bold text-[#9e7386]">タップして韓国語音声を再生</p>
+                  <p class="text-xs font-bold text-[#9c7686]">タップして韓国語音声を再生</p>
 
                   <!-- 音声モードのヒント：タグ表示 -->
-                  <div class="mt-4 w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl p-3">
-                    <span class="text-[10px] font-bold text-[#b87a93] flex items-center justify-center gap-1 mb-1.5">
-                      <i data-lucide="tag" class="w-3 h-3 text-[#f45d96]"></i>
+                  <div class="mt-4 w-full bg-[#fffcfd] border border-[#f5e1e9] rounded-2xl p-3">
+                    <span class="text-[10px] font-bold text-[#b591a0] flex items-center justify-center gap-1 mb-1.5">
+                      <i data-lucide="tag" class="w-3 h-3 text-[#e5739d]"></i>
                       ヒント（タグ・ジャンル）
                     </span>
                     <div class="flex flex-wrap justify-center gap-1.5">
-                      <span class="text-[11px] font-bold bg-white border border-[#ffd6e4] text-[#9e476b] px-2.5 py-0.5 rounded-full">${escapeHtml(word.genre || '韓国語')}</span>
+                      <span class="text-[11px] font-bold bg-white border border-[#f5e1e9] text-[#9c637a] px-2.5 py-0.5 rounded-full">${escapeHtml(word.genre || '韓国語')}</span>
                       ${(word.tags && word.tags.length > 0)
-                        ? word.tags.map(t => `<span class="text-[11px] font-bold bg-[#ffeaf1] text-[#db2777] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')
-                        : '<span class="text-[11px] text-[#b87a93]">タグなし</span>'
+                        ? word.tags.map(t => `<span class="text-[11px] font-bold bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')
+                        : '<span class="text-[11px] text-[#b591a0]">タグなし</span>'
                       }
                     </div>
                   </div>
@@ -1106,19 +1191,19 @@
               ` : `
                 <div class="w-full py-1">
                   <div class="flex items-center justify-center gap-2 mb-2">
-                    <span class="text-[10px] font-black tracking-wider px-2.5 py-0.5 rounded-full bg-[#ffeaf1] text-[#db2777]">
+                    <span class="text-[10px] font-black tracking-wider px-2.5 py-0.5 rounded-full bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e]">
                       ${isFrontToBack ? '韓国語 → 意味' : '意味 → 韓国語'}
                     </span>
                     ${(isFrontToBack || isAnswered) ? `
-                      <button onclick="speakText('${escapeAttr(word.front)}')" class="p-1.5 rounded-full bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#f45d96] transition" title="発音を聞く">
+                      <button onclick="speakText('${escapeAttr(word.front)}')" class="p-1.5 rounded-full bg-[#fff6f9] border border-[#f5dce6] hover:bg-[#ffebf2] text-[#e5739d] transition" title="発音を聞く">
                         <i data-lucide="volume-2" class="w-4 h-4"></i>
                       </button>
                     ` : ''}
                   </div>
-                  <h2 class="text-2xl sm:text-3xl font-black text-[#4a3540] break-words leading-snug">
+                  <h2 class="text-2xl sm:text-3xl font-black text-[#563f4b] break-words leading-snug">
                     ${escapeHtml(questionText)}
                   </h2>
-                  ${(isFrontToBack && word.reading) ? `<p class="text-xs text-[#b87a93] mt-1 font-bold">${escapeHtml(word.reading)}</p>` : ''}
+                  ${(isFrontToBack && word.reading) ? `<p class="text-xs text-[#b591a0] mt-1 font-bold">${escapeHtml(word.reading)}</p>` : ''}
                 </div>
               `}
 
@@ -1126,8 +1211,8 @@
               ${!isAnswered && mode === 'choice' ? `
                 <div class="w-full mt-5 space-y-2 text-left">
                   ${state.session.choices.map((c, idx) => `
-                    <button onclick="submitChoice(${idx})" class="w-full p-3.5 rounded-2xl border-2 border-[#ffe4ef] hover:border-[#f45d96] bg-[#fff9fb] hover:bg-[#ffeaf1]/50 text-sm font-bold text-[#4a3540] transition active:scale-[0.99] flex items-center gap-3">
-                      <span class="w-6 h-6 rounded-full bg-[#ffeaf1] text-[#db2777] text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                    <button onclick="submitChoice(${idx})" class="w-full p-3.5 rounded-2xl border border-[#f5e1e9] hover:border-[#f094b7] bg-white hover:bg-[#fff9fb] text-sm font-bold text-[#563f4b] transition active:scale-[0.99] flex items-center gap-3">
+                      <span class="w-6 h-6 rounded-full bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
                       <span class="break-words">${escapeHtml(c.text)}</span>
                     </button>
                   `).join('')}
@@ -1145,9 +1230,9 @@
                     autocorrect="off" 
                     autocapitalize="off" 
                     spellcheck="false"
-                    class="w-full px-4 py-3.5 rounded-2xl bg-[#fff5f8] border-2 border-[#ffd6e4] text-center text-lg font-black text-[#4a3540] focus:outline-none focus:border-[#f45d96] focus:bg-white"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-[#fffcfd] border-2 border-[#f5e1e9] text-center text-lg font-black text-[#563f4b] focus:outline-none focus:border-[#f094b7] focus:bg-white"
                   >
-                  <button type="submit" class="w-full py-3.5 bg-[#f45d96] hover:bg-[#e04882] text-white font-black rounded-full text-sm shadow-pink-btn active:scale-95 transition">
+                  <button type="submit" class="w-full py-3.5 bg-[#f287ae] hover:bg-[#ea749f] text-white font-black rounded-full text-sm shadow-pink-btn active:scale-95 transition">
                     回答をチェック
                   </button>
                 </form>
@@ -1155,74 +1240,74 @@
 
               <!-- 回答後：答え＆詳細情報（品詞・語源・タップ可能例文・メモ追加） -->
               ${isAnswered ? `
-                <div class="w-full mt-4 pt-4 border-t border-[#ffe4ef] text-left space-y-3.5 animate-card">
+                <div class="w-full mt-4 pt-4 border-t border-[#f5e1e9] text-left space-y-3.5 animate-card">
                   
-                  <!-- 正誤フィードバックバッジ（4択・タイピング時） -->
+                  <!-- 正誤フィードバックバッジ（4択・タイピング時：正解=淡いミント、不正解=淡いコーラル） -->
                   ${state.session.isCorrect !== null ? `
-                    <div class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-2xl text-xs font-black ${state.session.isCorrect ? 'bg-[#fdf2f8] text-[#db2777] border border-[#fbcfe8]' : 'bg-[#fff1f2] text-[#e11d48] border border-[#fecdd3]'}">
-                      <i data-lucide="${state.session.isCorrect ? 'sparkles' : 'alert-circle'}" class="w-4 h-4"></i>
+                    <div class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-2xl text-xs font-black ${state.session.isCorrect ? 'bg-[#f1fbf6] text-[#1c8558] border border-[#bce8d2]' : 'bg-[#fff5f6] text-[#d6455d] border border-[#f9ccd3]'}">
+                      <i data-lucide="${state.session.isCorrect ? 'check-circle-2' : 'alert-circle'}" class="w-4 h-4"></i>
                       <span>${state.session.isCorrect ? 'すごい！大正解です♪' : `あなたの回答: ${escapeHtml(state.session.userAnswer || '(未入力)')}`}</span>
                     </div>
                   ` : ''}
 
                   <!-- 正解エリア -->
-                  <div class="bg-[#ffeaf1] rounded-2xl p-3.5 text-center border border-[#ffd6e4]">
+                  <div class="rounded-2xl p-3.5 text-center border ${state.session.isCorrect === true ? 'bg-[#f5fcf8] border-[#cbeed9]' : state.session.isCorrect === false ? 'bg-[#fff8f9] border-[#fad7dd]' : 'bg-[#fffafc] border-[#f5e1e9]'}">
                     <div class="flex items-center justify-center gap-2">
-                      <span class="text-[10px] font-black text-[#db2777]">${isFrontToBack ? '意味' : '韓国語（正解）'}</span>
+                      <span class="text-[10px] font-black ${state.session.isCorrect === true ? 'text-[#1c8558]' : state.session.isCorrect === false ? 'text-[#d6455d]' : 'text-[#c9547e]'}">${isFrontToBack ? '意味' : '韓国語（正解）'}</span>
                       ${!isFrontToBack ? `
-                        <button onclick="speakText('${escapeAttr(word.front)}')" class="p-1 rounded-full bg-white text-[#f45d96] shadow-2xs">
+                        <button onclick="speakText('${escapeAttr(word.front)}')" class="p-1 rounded-full bg-white border border-[#f5e1e9] text-[#e5739d] shadow-2xs">
                           <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                         </button>
                       ` : ''}
                     </div>
-                    <p class="text-xl font-black text-[#4a3540] mt-0.5">${escapeHtml(answerText)}</p>
-                    ${(!isFrontToBack && word.reading) ? `<p class="text-xs text-[#9e476b] font-bold mt-0.5">${escapeHtml(word.reading)}</p>` : ''}
+                    <p class="text-xl font-black text-[#563f4b] mt-0.5">${escapeHtml(answerText)}</p>
+                    ${(!isFrontToBack && word.reading) ? `<p class="text-xs text-[#9c637a] font-bold mt-0.5">${escapeHtml(word.reading)}</p>` : ''}
                   </div>
 
                   <!-- 品詞・タグ -->
                   <div class="flex flex-wrap items-center gap-1.5">
-                    ${word.pos ? `<span class="text-[11px] font-bold bg-[#f3e8ff] text-[#7e22ce] px-2.5 py-1 rounded-full">${escapeHtml(word.pos)}</span>` : ''}
-                    ${(word.tags || []).map(t => `<span class="text-[11px] font-bold bg-[#fff5f8] border border-[#ffd6e4] text-[#9e476b] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')}
+                    ${word.pos ? `<span class="text-[11px] font-bold bg-[#faf7ff] border border-[#ebe0ff] text-[#7c4dbb] px-2.5 py-1 rounded-full">${escapeHtml(word.pos)}</span>` : ''}
+                    ${(word.tags || []).map(t => `<span class="text-[11px] font-bold bg-white border border-[#f5e1e9] text-[#9c637a] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')}
                   </div>
 
                   <!-- 例文（単語タップ辞書対応） -->
                   ${word.example ? `
-                    <div class="bg-[#fff9fb] rounded-2xl p-3.5 space-y-1.5 border border-[#ffd6e4]">
+                    <div class="bg-[#fffdfd] rounded-2xl p-3.5 space-y-1.5 border border-[#f5e1e9]">
                       <div class="flex items-center justify-between">
-                        <span class="text-[10px] font-bold text-[#9e7386] flex items-center gap-1">
-                          <i data-lucide="mouse-pointer-click" class="w-3 h-3 text-[#f45d96]"></i>
+                        <span class="text-[10px] font-bold text-[#9c7686] flex items-center gap-1">
+                          <i data-lucide="mouse-pointer-click" class="w-3 h-3 text-[#e5739d]"></i>
                           例文（単語タップで辞書表示）
                         </span>
-                        <button onclick="speakText('${escapeAttr(word.example)}')" class="p-1.5 rounded-full bg-white hover:bg-[#ffeaf1] text-[#f45d96] border border-[#ffd6e4] transition">
+                        <button onclick="speakText('${escapeAttr(word.example)}')" class="p-1.5 rounded-full bg-white hover:bg-[#fff6f9] text-[#e5739d] border border-[#f5e1e9] transition">
                           <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                         </button>
                       </div>
-                      <p class="text-sm font-bold text-[#4a3540] leading-relaxed">
+                      <p class="text-sm font-bold text-[#563f4b] leading-relaxed">
                         ${renderInteractiveExample(word.example)}
                       </p>
-                      ${word.exampleTranslation ? `<p class="text-xs text-[#7c5868] pt-0.5">${escapeHtml(word.exampleTranslation)}</p>` : ''}
+                      ${word.exampleTranslation ? `<p class="text-xs text-[#8c6777] pt-0.5">${escapeHtml(word.exampleTranslation)}</p>` : ''}
                     </div>
                   ` : ''}
 
                   <!-- 語源・解説 -->
                   ${word.etymology ? `
-                    <div class="bg-[#fffbeb] rounded-2xl p-3 border border-[#fef3c7]">
-                      <span class="text-[10px] font-black text-[#b45309] flex items-center gap-1 mb-1">
+                    <div class="bg-[#fffdf6] rounded-2xl p-3 border border-[#faecc8]">
+                      <span class="text-[10px] font-black text-[#b57322] flex items-center gap-1 mb-1">
                         <i data-lucide="lightbulb" class="w-3 h-3"></i>
                         語源・なりたち
                       </span>
-                      <p class="text-xs text-[#5c4938] leading-relaxed">${escapeHtml(word.etymology)}</p>
+                      <p class="text-xs text-[#6d5a47] leading-relaxed">${escapeHtml(word.etymology)}</p>
                     </div>
                   ` : ''}
 
                   <!-- 学習中フリーメモ欄 -->
-                  <div class="bg-[#fdf2f8] rounded-2xl p-3 border border-[#fbcfe8]">
+                  <div class="bg-[#fffafc] rounded-2xl p-3 border border-[#f5dce6]">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-black text-[#db2777] flex items-center gap-1">
+                      <span class="text-[10px] font-black text-[#c9547e] flex items-center gap-1">
                         <i data-lucide="pencil-line" class="w-3 h-3"></i>
                         マイメモ（覚え方・ニュアンスなど）
                       </span>
-                      <button onclick="toggleStudyMemo()" class="text-[11px] font-bold text-[#db2777] underline">
+                      <button onclick="toggleStudyMemo()" class="text-[11px] font-bold text-[#c9547e] underline">
                         ${state.session.memoOpen ? '閉じる' : (word.memo ? '編集する' : '＋メモを書く')}
                       </button>
                     </div>
@@ -1233,14 +1318,14 @@
                           id="study-memo-input"
                           rows="2"
                           placeholder="覚え方のコツや関連表現を自由にメモ..."
-                          class="w-full bg-white border border-[#f9a8d4] rounded-xl p-2 text-xs text-[#4a3540] focus:outline-none focus:border-[#f45d96]"
+                          class="w-full bg-white border border-[#f0c0d4] rounded-xl p-2 text-xs text-[#563f4b] focus:outline-none focus:border-[#f094b7]"
                         >${escapeHtml(word.memo || '')}</textarea>
-                        <button onclick="saveStudyMemo('${word.id}')" class="w-full py-1.5 bg-[#f45d96] text-white text-xs font-bold rounded-full shadow-2xs">
+                        <button onclick="saveStudyMemo('${word.id}')" class="w-full py-1.5 bg-[#f287ae] hover:bg-[#ea749f] text-white text-xs font-bold rounded-full shadow-2xs">
                           メモを保存
                         </button>
                       </div>
                     ` : `
-                      <p class="text-xs text-[#6d4c5b] whitespace-pre-wrap">${word.memo ? escapeHtml(word.memo) : '<span class="text-[#b87a93] italic">まだメモはありません</span>'}</p>
+                      <p class="text-xs text-[#6d4c5b] whitespace-pre-wrap">${word.memo ? escapeHtml(word.memo) : '<span class="text-[#b591a0] italic">まだメモはありません</span>'}</p>
                     `}
                   </div>
 
@@ -1253,23 +1338,28 @@
           <div class="pt-2">
             ${!isAnswered ? `
               ${(mode === 'card' || mode === 'listening') ? `
-                <button onclick="revealAnswer()" class="w-full py-4 bg-[#f45d96] hover:bg-[#e04882] text-white font-black rounded-full shadow-pink-btn transition active:scale-[0.98] text-base">
+                <button onclick="revealAnswer()" class="w-full py-4 bg-[#f287ae] hover:bg-[#ea749f] text-white font-black rounded-full shadow-pink-btn transition active:scale-[0.98] text-base">
                   答えを見る
                 </button>
               ` : `
-                <button onclick="revealAnswer()" class="w-full py-3 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#9e476b] font-bold rounded-full text-xs transition">
+                <button onclick="revealAnswer()" class="w-full py-3 bg-white hover:bg-[#fff6f9] border border-[#f5dce6] text-[#9c637a] font-bold rounded-full text-xs transition">
                   わからない（答えを見る）
                 </button>
               `}
+            ` : isForcedIncorrect ? `
+              <button onclick="handleEvaluation(false)" class="w-full py-3.5 bg-[#fff5f6] hover:bg-[#ffe9ec] border-2 border-[#f8c8d0] text-[#d6455d] font-black rounded-full transition active:scale-[0.98] flex flex-col items-center justify-center">
+                <span class="text-sm">次に進む</span>
+                <span class="text-[10px] font-bold opacity-80">最後にもう一度</span>
+              </button>
             ` : `
               <div class="grid grid-cols-2 gap-3">
-                <button onclick="handleEvaluation(false)" class="py-3.5 bg-[#fff1f2] hover:bg-[#ffe4e6] border-2 border-[#fecdd3] text-[#e11d48] font-black rounded-full transition active:scale-95 flex flex-col items-center justify-center">
+                <button onclick="handleEvaluation(false)" class="py-3.5 bg-[#fff5f6] hover:bg-[#ffe9ec] border-2 border-[#f8c8d0] text-[#d6455d] font-black rounded-full transition active:scale-95 flex flex-col items-center justify-center">
                   <span class="text-sm">不正解</span>
                   <span class="text-[10px] font-bold opacity-80">最後にもう一度</span>
                 </button>
-                <button onclick="handleEvaluation(true)" class="py-3.5 bg-gradient-to-r from-[#ff7aa8] to-[#f45d96] text-white font-black rounded-full shadow-pink-btn transition active:scale-95 flex flex-col items-center justify-center">
+                <button onclick="handleEvaluation(true)" class="py-3.5 bg-[#eefbf4] hover:bg-[#dcf6e8] border-2 border-[#a8e2c5] text-[#157a4f] font-black rounded-full transition active:scale-95 flex flex-col items-center justify-center">
                   <span class="text-sm">正解！</span>
-                  <span class="text-[10px] font-bold opacity-90">次回: ${getNextIntervalLabel(word)}</span>
+                  <span class="text-[10px] font-bold opacity-85">次回: ${getNextIntervalLabel(word)}</span>
                 </button>
               </div>
             `}
@@ -1296,9 +1386,23 @@
       render();
     }
 
+    function speakCurrentAnswerWord() {
+      const queueItem = state.session.queue[state.session.currentIndex];
+      if (!queueItem) return;
+      const word = state.words.find(w => w.id === queueItem.id) || queueItem;
+      if (word && word.front) {
+        speakText(word.front);
+      }
+    }
+
     function revealAnswer() {
       state.session.isAnswered = true;
+      if (state.studyConfig.mode === 'choice' || state.studyConfig.mode === 'typing') {
+        state.session.isCorrect = false;
+        state.session.userAnswer = 'わからない';
+      }
       render();
+      speakCurrentAnswerWord();
     }
 
     function submitChoice(index) {
@@ -1307,6 +1411,7 @@
       state.session.isCorrect = selected.isCorrect;
       state.session.isAnswered = true;
       render();
+      speakCurrentAnswerWord();
     }
 
     function submitTyping(e) {
@@ -1323,6 +1428,7 @@
       state.session.isCorrect = isCorrect;
       state.session.isAnswered = true;
       render();
+      speakCurrentAnswerWord();
     }
 
     function getNextIntervalLabel(word) {
@@ -1333,6 +1439,9 @@
 
     // 2択評価とSRS更新処理
     function handleEvaluation(isSuccess) {
+      if (isSuccess && state.studyConfig.mode !== 'card' && state.session.isCorrect === false) {
+        return;
+      }
       const currentWord = state.session.queue[state.session.currentIndex];
       const wordInDb = state.words.find(w => w.id === currentWord.id);
 
@@ -1418,32 +1527,32 @@
           <div class="space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span class="text-[10px] font-bold text-[#db2777] bg-[#ffeaf1] px-2.5 py-0.5 rounded-full">${escapeHtml(found.genre || '単語帳')}</span>
-                <h3 class="text-2xl font-black text-[#4a3540] mt-1 flex items-center gap-2">
+                <span class="text-[10px] font-bold text-[#c9547e] bg-[#fff6f9] border border-[#f5dce6] px-2.5 py-0.5 rounded-full">${escapeHtml(found.genre || '単語帳')}</span>
+                <h3 class="text-2xl font-black text-[#563f4b] mt-1 flex items-center gap-2">
                   ${escapeHtml(found.front)}
-                  <button onclick="speakText('${escapeAttr(found.front)}')" class="p-1.5 rounded-full bg-[#ffeaf1] text-[#f45d96]">
+                  <button onclick="speakText('${escapeAttr(found.front)}')" class="p-1.5 rounded-full bg-[#fff6f9] border border-[#f5dce6] text-[#e5739d]">
                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                   </button>
                 </h3>
-                ${found.reading ? `<p class="text-xs font-bold text-[#9e7386]">${escapeHtml(found.reading)}</p>` : ''}
+                ${found.reading ? `<p class="text-xs font-bold text-[#9c7686]">${escapeHtml(found.reading)}</p>` : ''}
               </div>
-              ${found.pos ? `<span class="text-[11px] font-bold bg-[#f3e8ff] text-[#7e22ce] px-2.5 py-1 rounded-full shrink-0">${escapeHtml(found.pos)}</span>` : ''}
+              ${found.pos ? `<span class="text-[11px] font-bold bg-[#faf7ff] border border-[#ebe0ff] text-[#7c4dbb] px-2.5 py-1 rounded-full shrink-0">${escapeHtml(found.pos)}</span>` : ''}
             </div>
 
-            <div class="bg-[#fff5f8] border border-[#ffd6e4] p-3.5 rounded-2xl">
-              <p class="text-base font-black text-[#4a3540]">${escapeHtml(found.back)}</p>
+            <div class="bg-[#fffafc] border border-[#f5e1e9] p-3.5 rounded-2xl">
+              <p class="text-base font-black text-[#563f4b]">${escapeHtml(found.back)}</p>
             </div>
 
             ${found.etymology ? `
-              <div class="text-xs text-[#5c4938] bg-[#fffbeb] p-3 rounded-2xl border border-[#fef3c7]">
-                <strong class="text-[#b45309] block mb-0.5">語源・なりたち：</strong>
+              <div class="text-xs text-[#6d5a47] bg-[#fffdf6] p-3 rounded-2xl border border-[#faecc8]">
+                <strong class="text-[#b57322] block mb-0.5">語源・なりたち：</strong>
                 ${escapeHtml(found.etymology)}
               </div>
             ` : ''}
 
             ${found.memo ? `
-              <div class="text-xs text-[#6d4c5b] bg-[#fdf2f8] p-3 rounded-2xl border border-[#fbcfe8]">
-                <strong class="text-[#db2777] block mb-0.5">マイメモ：</strong>
+              <div class="text-xs text-[#6d4c5b] bg-[#fffafc] p-3 rounded-2xl border border-[#f5dce6]">
+                <strong class="text-[#c9547e] block mb-0.5">マイメモ：</strong>
                 ${escapeHtml(found.memo)}
               </div>
             ` : ''}
@@ -1452,11 +1561,11 @@
       } else {
         content.innerHTML = `
           <div class="py-4 text-center space-y-2">
-            <div class="w-12 h-12 rounded-full bg-[#ffeaf1] text-[#f45d96] flex items-center justify-center mx-auto">
+            <div class="w-12 h-12 rounded-full bg-[#fff6f9] border border-[#f5dce6] text-[#e5739d] flex items-center justify-center mx-auto">
               <i data-lucide="search-x" class="w-6 h-6"></i>
             </div>
-            <h3 class="text-lg font-black text-[#4a3540]">「${escapeHtml(rawWord)}」</h3>
-            <p class="text-xs font-bold text-[#9e7386]">マイ単語帳にはまだ未登録の単語です</p>
+            <h3 class="text-lg font-black text-[#563f4b]">「${escapeHtml(rawWord)}」</h3>
+            <p class="text-xs font-bold text-[#9c7686]">マイ単語帳にはまだ未登録の単語です</p>
           </div>
         `;
       }
@@ -1493,35 +1602,35 @@
       });
 
       const statusBadge = {
-        new: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff5f8] border border-[#ffd6e4] text-[#9e7386]">未学習</span>',
-        learning: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff7ed] border border-[#ffedd5] text-[#ea580c]">学習中</span>',
-        mastered: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fdf2f8] border border-[#fbcfe8] text-[#db2777]">習得済</span>'
+        new: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#f2dce5] text-[#9c7686]">未学習</span>',
+        learning: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fffaf2] border border-[#fde4be] text-[#c7752a]">学習中</span>',
+        mastered: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff6fa] border border-[#f5d0e0] text-[#c9547e]">習得済</span>'
       };
 
       return `
         <div class="space-y-3.5 animate-card">
           <!-- 検索バー -->
           <div class="relative">
-            <i data-lucide="search" class="w-4 h-4 text-[#b87a93] absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <i data-lucide="search" class="w-4 h-4 text-[#b591a0] absolute left-4 top-1/2 -translate-y-1/2"></i>
             <input 
               type="text" 
               value="${escapeHtml(state.wordListFilter.search)}"
               oninput="updateWordSearch(this.value)"
               placeholder="韓国語・意味・メモ・タグで検索..." 
-              class="w-full bg-white border border-[#ffd6e4] rounded-full pl-10 pr-4 py-2.5 text-sm font-medium focus:outline-none focus:border-[#f45d96]"
+              class="w-full bg-white border border-[#f5e1e9] rounded-full pl-10 pr-4 py-2.5 text-sm font-medium focus:outline-none focus:border-[#f094b7]"
             >
           </div>
 
           <!-- ジャンル横スクロールタブ -->
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
             ${genres.map(g => `
-              <button onclick="updateWordListGenre('${escapeAttr(g)}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${state.wordListFilter.genre === g ? 'bg-[#f45d96] text-white shadow-xs' : 'bg-white text-[#9e476b] border border-[#ffd6e4]'}">
+              <button onclick="updateWordListGenre('${escapeAttr(g)}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${state.wordListFilter.genre === g ? 'bg-[#f287ae] text-white shadow-2xs' : 'bg-white text-[#9c637a] border border-[#f5e1e9]'}">
                 ${g === 'ALL' ? 'すべて' : escapeHtml(g)}
               </button>
             `).join('')}
           </div>
 
-          <div class="flex items-center justify-between text-[11px] font-bold text-[#9e7386] px-1">
+          <div class="flex items-center justify-between text-[11px] font-bold text-[#9c7686] px-1">
             <span>表示中: ${filtered.length} 語</span>
             <span>タップで全詳細＆メモ編集</span>
           </div>
@@ -1529,19 +1638,19 @@
           <!-- 単語カードリスト -->
           <div class="space-y-2.5">
             ${filtered.length === 0 ? `
-              <div class="text-center py-12 bg-white rounded-3xl border border-[#ffd6e4]">
-                <p class="text-sm font-bold text-[#b87a93]">該当する単語が見つかりません</p>
+              <div class="text-center py-12 bg-white rounded-3xl border border-[#f5e1e9]">
+                <p class="text-sm font-bold text-[#b591a0]">該当する単語が見つかりません</p>
               </div>
             ` : filtered.map(w => `
-              <div onclick="openDetailModal('${w.id}')" class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#ffd6e4] hover:border-[#f45d96] transition cursor-pointer active:scale-[0.99] space-y-2">
+              <div onclick="openDetailModal('${w.id}')" class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#f5e1e9] hover:border-[#f094b7] transition cursor-pointer active:scale-[0.99] space-y-2">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <div class="flex items-center gap-2">
-                      <h3 class="font-black text-base text-[#4a3540]">${escapeHtml(w.front)}</h3>
-                      <button onclick="event.stopPropagation(); speakText('${escapeAttr(w.front)}')" class="p-1 rounded-full bg-[#ffeaf1] text-[#f45d96] hover:bg-[#ffd6e4]">
+                      <h3 class="font-black text-base text-[#563f4b]">${escapeHtml(w.front)}</h3>
+                      <button onclick="event.stopPropagation(); speakText('${escapeAttr(w.front)}')" class="p-1 rounded-full bg-[#fff6f9] border border-[#f5dce6] text-[#e5739d] hover:bg-[#ffebf2]">
                         <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                       </button>
-                      ${w.memo ? `<span class="text-[10px] font-bold bg-[#fdf2f8] text-[#db2777] px-2 py-0.5 rounded-full flex items-center gap-0.5"><i data-lucide="sticky-note" class="w-2.5 h-2.5"></i>メモあり</span>` : ''}
+                      ${w.memo ? `<span class="text-[10px] font-bold bg-[#fff6fa] border border-[#f5d0e0] text-[#c9547e] px-2 py-0.5 rounded-full flex items-center gap-0.5"><i data-lucide="sticky-note" class="w-2.5 h-2.5"></i>メモあり</span>` : ''}
                     </div>
                     <p class="text-sm text-[#6d4c5b] font-bold mt-0.5">${escapeHtml(w.back)}</p>
                   </div>
@@ -1550,9 +1659,9 @@
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  <span class="text-[10px] bg-[#ffeaf1] text-[#db2777] font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(w.genre || '未分類')}</span>
-                  ${w.pos ? `<span class="text-[10px] bg-[#f3e8ff] text-[#7e22ce] font-bold px-2 py-0.5 rounded-full">${escapeHtml(w.pos)}</span>` : ''}
-                  ${(w.tags || []).map(t => `<span class="text-[10px] bg-[#fff5f8] text-[#9e7386] px-2 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')}
+                  <span class="text-[10px] bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(w.genre || '未分類')}</span>
+                  ${w.pos ? `<span class="text-[10px] bg-[#faf7ff] border border-[#ebe0ff] text-[#7c4dbb] font-bold px-2 py-0.5 rounded-full">${escapeHtml(w.pos)}</span>` : ''}
+                  ${(w.tags || []).map(t => `<span class="text-[10px] bg-white border border-[#f5e1e9] text-[#9c7686] px-2 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')}
                 </div>
               </div>
             `).join('')}
@@ -1580,76 +1689,76 @@
 
       content.innerHTML = `
         <!-- メイン単語ヘッダーカード -->
-        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] shadow-pink-soft space-y-2">
+        <div class="bg-white rounded-3xl p-4 border border-[#f5e1e9] shadow-pink-soft space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold bg-[#ffeaf1] text-[#db2777] px-3 py-0.5 rounded-full">${escapeHtml(word.genre || '未分類')}</span>
-            <span class="text-[11px] font-bold text-[#9e7386]">状態: <strong class="text-[#db2777]">${statusLabel}</strong></span>
+            <span class="text-[11px] font-bold bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] px-3 py-0.5 rounded-full">${escapeHtml(word.genre || '未分類')}</span>
+            <span class="text-[11px] font-bold text-[#9c7686]">状態: <strong class="text-[#c9547e]">${statusLabel}</strong></span>
           </div>
           <div class="flex items-center justify-between pt-1">
             <div>
-              <h2 class="text-2xl font-black text-[#4a3540]">${escapeHtml(word.front)}</h2>
-              ${word.reading ? `<p class="text-xs font-bold text-[#9e7386] mt-0.5">${escapeHtml(word.reading)}</p>` : ''}
+              <h2 class="text-2xl font-black text-[#563f4b]">${escapeHtml(word.front)}</h2>
+              ${word.reading ? `<p class="text-xs font-bold text-[#9c7686] mt-0.5">${escapeHtml(word.reading)}</p>` : ''}
             </div>
-            <button onclick="speakText('${escapeAttr(word.front)}')" class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#ff85b3] to-[#f45d96] text-white flex items-center justify-center shadow-pink-btn active:scale-90">
+            <button onclick="speakText('${escapeAttr(word.front)}')" class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#f7b2cb] to-[#f287ae] text-white flex items-center justify-center shadow-pink-btn active:scale-90">
               <i data-lucide="volume-2" class="w-5 h-5"></i>
             </button>
           </div>
-          <div class="bg-[#fff5f8] rounded-2xl p-3 border border-[#ffe4ef]">
-            <span class="text-[10px] font-bold text-[#b87a93] block">意味</span>
-            <p class="text-base font-black text-[#4a3540]">${escapeHtml(word.back)}</p>
+          <div class="bg-[#fffafc] rounded-2xl p-3 border border-[#f5e1e9]">
+            <span class="text-[10px] font-bold text-[#b591a0] block">意味</span>
+            <p class="text-base font-black text-[#563f4b]">${escapeHtml(word.back)}</p>
           </div>
         </div>
 
         <!-- 品詞・活用区分 & タグ -->
-        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] space-y-2.5">
+        <div class="bg-white rounded-3xl p-4 border border-[#f5e1e9] space-y-2.5">
           <div>
-            <span class="text-[10px] font-bold text-[#9e7386] block mb-1">品詞・活用区分</span>
-            <p class="text-xs font-bold text-[#7e22ce] bg-[#f3e8ff] px-3 py-1.5 rounded-xl inline-block">
+            <span class="text-[10px] font-bold text-[#9c7686] block mb-1">品詞・活用区分</span>
+            <p class="text-xs font-bold text-[#7c4dbb] bg-[#faf7ff] border border-[#ebe0ff] px-3 py-1.5 rounded-xl inline-block">
               ${escapeHtml(word.pos || '未設定')}
             </p>
           </div>
           <div>
-            <span class="text-[10px] font-bold text-[#9e7386] block mb-1">タグ</span>
+            <span class="text-[10px] font-bold text-[#9c7686] block mb-1">タグ</span>
             <div class="flex flex-wrap gap-1.5">
               ${(word.tags && word.tags.length > 0)
-                ? word.tags.map(t => `<span class="text-xs font-bold bg-[#ffeaf1] text-[#db2777] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')
-                : '<span class="text-xs text-[#b87a93]">なし</span>'
+                ? word.tags.map(t => `<span class="text-xs font-bold bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')
+                : '<span class="text-xs text-[#b591a0]">なし</span>'
               }
             </div>
           </div>
         </div>
 
         <!-- 例文＆訳（タップ辞書対応） -->
-        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] space-y-2">
+        <div class="bg-white rounded-3xl p-4 border border-[#f5e1e9] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold text-[#9e7386] flex items-center gap-1">
-              <i data-lucide="message-circle-heart" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+            <span class="text-[10px] font-bold text-[#9c7686] flex items-center gap-1">
+              <i data-lucide="message-circle-heart" class="w-3.5 h-3.5 text-[#e5739d]"></i>
               例文（単語タップで辞書検索）
             </span>
             ${word.example ? `
-              <button onclick="speakText('${escapeAttr(word.example)}')" class="p-1.5 rounded-full bg-[#ffeaf1] text-[#f45d96]">
+              <button onclick="speakText('${escapeAttr(word.example)}')" class="p-1.5 rounded-full bg-[#fff6f9] border border-[#f5dce6] text-[#e5739d]">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
               </button>
             ` : ''}
           </div>
           ${word.example ? `
-            <p class="text-sm font-bold text-[#4a3540] leading-relaxed">${renderInteractiveExample(word.example)}</p>
-            <p class="text-xs text-[#7c5868]">${escapeHtml(word.exampleTranslation || '')}</p>
-          ` : '<p class="text-xs text-[#b87a93]">例文は登録されていません</p>'}
+            <p class="text-sm font-bold text-[#563f4b] leading-relaxed">${renderInteractiveExample(word.example)}</p>
+            <p class="text-xs text-[#8c6777]">${escapeHtml(word.exampleTranslation || '')}</p>
+          ` : '<p class="text-xs text-[#b591a0]">例文は登録されていません</p>'}
         </div>
 
         <!-- 語源・なりたち -->
-        <div class="bg-[#fffbeb] rounded-3xl p-4 border border-[#fef3c7] space-y-1">
-          <span class="text-[10px] font-black text-[#b45309] flex items-center gap-1">
+        <div class="bg-[#fffdf6] rounded-3xl p-4 border border-[#faecc8] space-y-1">
+          <span class="text-[10px] font-black text-[#b57322] flex items-center gap-1">
             <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
             語源・なりたち
           </span>
-          <p class="text-xs text-[#5c4938] leading-relaxed">${escapeHtml(word.etymology || '語源情報はありません')}</p>
+          <p class="text-xs text-[#6d5a47] leading-relaxed">${escapeHtml(word.etymology || '語源情報はありません')}</p>
         </div>
 
         <!-- フリーメモ編集エリア -->
-        <div class="bg-white rounded-3xl p-4 border-2 border-[#f9a8d4] space-y-2">
-          <label class="text-xs font-black text-[#db2777] flex items-center gap-1">
+        <div class="bg-white rounded-3xl p-4 border-2 border-[#f2c4d6] space-y-2">
+          <label class="text-xs font-black text-[#c9547e] flex items-center gap-1">
             <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i>
             フリーメモ（自由に入力・保存できます）
           </label>
@@ -1657,20 +1766,20 @@
             id="detail-memo-textarea"
             rows="3"
             placeholder="覚え方、ドラマで聞いたフレーズ、発音の注意点などを自由に書き込めます♪"
-            class="w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl p-3 text-xs text-[#4a3540] focus:outline-none focus:border-[#f45d96]"
+            class="w-full bg-[#fffcfd] border border-[#f5e1e9] rounded-2xl p-3 text-xs text-[#563f4b] focus:outline-none focus:border-[#f094b7]"
           >${escapeHtml(word.memo || '')}</textarea>
-          <button onclick="saveDetailMemo('${word.id}')" class="w-full py-2.5 bg-[#f45d96] hover:bg-[#e04882] text-white font-bold rounded-full text-xs shadow-pink-btn transition active:scale-95">
+          <button onclick="saveDetailMemo('${word.id}')" class="w-full py-2.5 bg-[#f287ae] hover:bg-[#ea749f] text-white font-bold rounded-full text-xs shadow-pink-btn transition active:scale-95">
             メモを保存する
           </button>
         </div>
 
         <!-- 学習ステータス＆削除 -->
-        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] flex items-center justify-between text-[11px] text-[#9e7386]">
+        <div class="bg-white rounded-3xl p-4 border border-[#f5e1e9] flex items-center justify-between text-[11px] text-[#9c7686]">
           <div>
-            <p>連続正解: <strong class="text-[#4a3540]">${word.repetitions || 0}回</strong> / 間隔段階: <strong class="text-[#4a3540]">Lv.${word.intervalIndex || 0}</strong></p>
-            <p class="mt-0.5">次回復習目安: <strong class="text-[#4a3540]">${nextReviewStr}</strong></p>
+            <p>連続正解: <strong class="text-[#563f4b]">${word.repetitions || 0}回</strong> / 間隔段階: <strong class="text-[#563f4b]">Lv.${word.intervalIndex || 0}</strong></p>
+            <p class="mt-0.5">次回復習目安: <strong class="text-[#563f4b]">${nextReviewStr}</strong></p>
           </div>
-          <button onclick="deleteWordFromDetail('${word.id}')" class="px-3 py-1.5 rounded-full bg-[#fff1f2] text-[#e11d48] font-bold flex items-center gap-1">
+          <button onclick="deleteWordFromDetail('${word.id}')" class="px-3 py-1.5 rounded-full bg-[#fff5f6] border border-[#f8c8d0] text-[#d6455d] font-bold flex items-center gap-1">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>削除
           </button>
         </div>
@@ -1734,32 +1843,32 @@
       content.innerHTML = `
         <div class="space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
-              <i data-lucide="volume-2" class="w-4 h-4 text-[#f45d96]"></i>
+            <h3 class="text-base font-black text-[#563f4b] flex items-center gap-1.5">
+              <i data-lucide="volume-2" class="w-4 h-4 text-[#e5739d]"></i>
               韓国語音声（TTS）設定
             </h3>
-            <button onclick="speakText('안녕하세요! 오늘도 같이 열심히 공부해요.')" class="text-xs font-bold bg-[#ffeaf1] text-[#db2777] px-3 py-1.5 rounded-full flex items-center gap-1 active:scale-95">
+            <button onclick="speakText('안녕하세요! 오늘도 같이 열심히 공부해요.')" class="text-xs font-bold bg-[#fff6f9] border border-[#f5dce6] text-[#c9547e] px-3 py-1.5 rounded-full flex items-center gap-1 active:scale-95">
               <i data-lucide="play" class="w-3 h-3 fill-current"></i>テスト再生
             </button>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#9e7386] mb-1.5">使用する音声エンジン（「Google 한국의」推奨）</label>
-            <select onchange="changeSelectedVoice(this.value)" class="w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl px-3.5 py-2.5 text-xs font-bold text-[#4a3540] focus:outline-none focus:border-[#f45d96]">
+            <label class="block text-xs font-bold text-[#9c7686] mb-1.5">使用する音声エンジン（「Google 한국의」推奨）</label>
+            <select onchange="changeSelectedVoice(this.value)" class="w-full bg-[#fffcfd] border border-[#f5e1e9] rounded-2xl px-3.5 py-2.5 text-xs font-bold text-[#563f4b] focus:outline-none focus:border-[#f094b7]">
               ${voices.length === 0 ? '<option value="">標準韓国語音声 (ko-KR)</option>' : voices.map(v => `
                 <option value="${escapeAttr(v.voiceURI)}" ${v.voiceURI === state.tts.selectedVoiceURI ? 'selected' : ''}>
                   ${escapeHtml(v.name)} (${escapeHtml(v.lang)})
                 </option>
               `).join('')}
             </select>
-            <p class="text-[10px] text-[#b87a93] mt-1">※ChromeやAndroid端末では「Google 한국의」が自動で優先選択されます。</p>
+            <p class="text-[10px] text-[#b591a0] mt-1">※ChromeやAndroid端末では「Google 한국의」が自動で優先選択されます。</p>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-[#9e7386] mb-1.5">読み上げスピード: <span class="text-[#db2777]">${state.tts.rate}x</span></label>
+            <label class="block text-xs font-bold text-[#9c7686] mb-1.5">読み上げスピード: <span class="text-[#c9547e]">${state.tts.rate}x</span></label>
             <div class="grid grid-cols-4 gap-1.5">
               ${[0.75, 0.95, 1.1, 1.25].map(r => `
-                <button onclick="changeSpeechRate(${r})" class="py-2 rounded-full text-xs font-bold transition ${state.tts.rate === r ? 'bg-[#f45d96] text-white' : 'bg-[#fff5f8] border border-[#ffd6e4] text-[#9e476b]'}">
+                <button onclick="changeSpeechRate(${r})" class="py-2 rounded-full text-xs font-bold transition ${state.tts.rate === r ? 'bg-[#f287ae] text-white' : 'bg-white border border-[#f5e1e9] text-[#9c637a]'}">
                   ${r === 0.95 ? '標準(0.95)' : r + 'x'}
                 </button>
               `).join('')}
@@ -1802,29 +1911,29 @@
       return `
         <div class="space-y-4 animate-card">
           <!-- インポートカード -->
-          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] space-y-4">
+          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#f5e1e9] space-y-4">
             <div>
-              <h2 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
-                <i data-lucide="upload" class="w-4 h-4 text-[#f45d96]"></i>
+              <h2 class="text-base font-black text-[#563f4b] flex items-center gap-1.5">
+                <i data-lucide="upload" class="w-4 h-4 text-[#e5739d]"></i>
                 韓国語単語のインポート
               </h2>
-              <p class="text-xs text-[#9e7386] mt-0.5">JSON形式 または TSV/CSV形式（メモ列も対応）で一括追加</p>
+              <p class="text-xs text-[#9c7686] mt-0.5">JSON形式 または TSV/CSV形式（メモ列も対応）で一括追加</p>
             </div>
 
             <div class="flex gap-2">
-              <button onclick="copySampleFormat('json')" class="flex-1 py-2 px-3 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#db2777] rounded-full text-xs font-bold transition flex items-center justify-center gap-1">
+              <button onclick="copySampleFormat('json')" class="flex-1 py-2 px-3 bg-[#fff6f9] hover:bg-[#ffebf2] border border-[#f5dce6] text-[#c9547e] rounded-full text-xs font-bold transition flex items-center justify-center gap-1">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                 JSON見本を貼付
               </button>
-              <button onclick="copySampleFormat('tsv')" class="flex-1 py-2 px-3 bg-[#f3e8ff] hover:bg-[#e9d5ff] text-[#7e22ce] rounded-full text-xs font-bold transition flex items-center justify-center gap-1">
+              <button onclick="copySampleFormat('tsv')" class="flex-1 py-2 px-3 bg-[#faf7ff] hover:bg-[#f2ebff] border border-[#ebe0ff] text-[#7c4dbb] rounded-full text-xs font-bold transition flex items-center justify-center gap-1">
                 <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
                 TSV見本を貼付
               </button>
             </div>
 
             <div>
-              <label class="w-full py-2.5 px-4 border-2 border-dashed border-[#f9a8d4] bg-[#fff9fb] rounded-2xl text-xs font-bold text-[#9e476b] hover:bg-[#ffeaf1] cursor-pointer flex items-center justify-center gap-2 transition">
-                <i data-lucide="file-up" class="w-4 h-4 text-[#f45d96]"></i>
+              <label class="w-full py-2.5 px-4 border-2 border-dashed border-[#f2c4d6] bg-[#fffcfd] rounded-2xl text-xs font-bold text-[#9c637a] hover:bg-[#fff6f9] cursor-pointer flex items-center justify-center gap-2 transition">
+                <i data-lucide="file-up" class="w-4 h-4 text-[#e5739d]"></i>
                 <span>ファイルを選択 (.json / .csv / .tsv / .txt)</span>
                 <input type="file" accept=".json,.csv,.tsv,.txt" onchange="handleFileUpload(event)" class="hidden">
               </label>
@@ -1834,28 +1943,28 @@
               id="import-textarea" 
               rows="5" 
               placeholder="ここにJSON配列、またはタブ/カンマ区切りテキストを貼り付けてください..."
-              class="w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl p-3 text-xs font-mono text-[#4a3540] focus:outline-none focus:border-[#f45d96]"
+              class="w-full bg-[#fffcfd] border border-[#f5e1e9] rounded-2xl p-3 text-xs font-mono text-[#563f4b] focus:outline-none focus:border-[#f094b7]"
             ></textarea>
 
-            <button onclick="executeImport()" class="w-full py-3.5 bg-[#f45d96] hover:bg-[#e04882] text-white font-black rounded-full text-sm shadow-pink-btn transition active:scale-95">
+            <button onclick="executeImport()" class="w-full py-3.5 bg-[#f287ae] hover:bg-[#ea749f] text-white font-black rounded-full text-sm shadow-pink-btn transition active:scale-95">
               単語をインポートする
             </button>
           </div>
 
           <!-- エクスポート・バックアップカード -->
-          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] space-y-3">
-            <h2 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
-              <i data-lucide="download" class="w-4 h-4 text-[#f45d96]"></i>
+          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#f5e1e9] space-y-3">
+            <h2 class="text-base font-black text-[#563f4b] flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4 text-[#e5739d]"></i>
               バックアップ＆サンプル再読込
             </h2>
-            <p class="text-xs text-[#9e7386]">メモや学習履歴を含む全データをJSONで書き出しできます。</p>
+            <p class="text-xs text-[#9c7686]">メモや学習履歴を含む全データをJSONで書き出しできます。</p>
             
-            <button onclick="exportData()" class="w-full py-3 bg-[#4a3540] hover:bg-[#36252e] text-white font-bold rounded-full text-xs transition flex items-center justify-center gap-2">
-              <i data-lucide="hard-drive-download" class="w-4 h-4 text-[#ff9ec1]"></i>
+            <button onclick="exportData()" class="w-full py-3 bg-white hover:bg-[#fff6f9] border-2 border-[#f3d4e0] text-[#7a5263] font-bold rounded-full text-xs transition flex items-center justify-center gap-2">
+              <i data-lucide="hard-drive-download" class="w-4 h-4 text-[#e5739d]"></i>
               全データをJSONでダウンロード
             </button>
 
-            <button onclick="resetToSample()" class="w-full py-2.5 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#db2777] font-bold rounded-full text-xs transition">
+            <button onclick="resetToSample()" class="w-full py-2.5 bg-[#fff6f9] hover:bg-[#ffebf2] border border-[#f5dce6] text-[#c9547e] font-bold rounded-full text-xs transition">
               韓国語サンプル12語にリセットする
             </button>
           </div>
@@ -1913,31 +2022,10 @@
 
       let importedItems = [];
 
-      try {
-        if (raw.startsWith('[') || raw.startsWith('{')) {
-          const parsed = JSON.parse(raw);
-          const arr = Array.isArray(parsed) ? parsed : [parsed];
-          importedItems = arr.map(item => normalizeImportedWord(item));
-        } else {
-          const lines = raw.split(/\r?\n/).filter(line => line.trim());
-          importedItems = lines.map(line => {
-            const delimiter = line.includes('\t') ? '\t' : ',';
-            const cols = line.split(delimiter).map(c => c.trim());
-            return normalizeImportedWord({
-              front: cols[0] || '',
-              back: cols[1] || '',
-              reading: cols[2] || '',
-              genre: cols[3] || '韓国語・追加',
-              tags: cols[4] ? cols[4].split(/[、,]/).map(t => t.trim()).filter(Boolean) : [],
-              pos: cols[5] || '',
-              etymology: cols[6] || '',
-              example: cols[7] || '',
-              exampleTranslation: cols[8] || '',
-              memo: cols[9] || '',
-              lang: 'ko-KR'
-            });
-          });
-        }
+      // try {
+        const d = parseImportedWords(raw);
+        console.log(d);
+        importedItems = d.words;
 
         const validItems = importedItems.filter(w => w.front && w.back);
         if (validItems.length === 0) {
@@ -1950,11 +2038,271 @@
         textarea.value = '';
         showToast(`${validItems.length} 語の韓国語単語を追加しました！`);
         switchTab('words');
-      } catch (err) {
-        showToast('データの形式が正しくありません');
+      // } catch (err) {
+      //   showToast('データの形式が正しくありません');
+      // }
+    }
+/**
+ * 入力テキスト（JSON または TSV）をパースして正規化する
+ * @param {string} rawText
+ * @returns {{ words: Array<Object>, errors: Array<string>, format: 'json' | 'tsv' | 'unknown' }}
+ */
+function parseImportedWords(rawText) {
+  const trimmed = (rawText ?? '').replace(/^\uFEFF/, '').trim();
+  const errors = [];
+
+  if (!trimmed) {
+    return { words: [], errors: ['入力が空だよ〜！'], format: 'unknown' };
+  }
+
+  // 1. JSON 判定を最優先で実行
+  if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      const rawList = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed?.words)
+          ? parsed.words
+          : Array.isArray(parsed?.items)
+            ? parsed.items
+            : Array.isArray(parsed?.data)
+              ? parsed.data
+              : null;
+
+      if (!rawList) {
+        return {
+          words: [],
+          errors: ['JSONは配列 [ ... ] か { "words": [ ... ] } 形式で書いてね！'],
+          format: 'json',
+        };
       }
+
+      const words = [];
+      rawList.forEach((item, index) => {
+        if (!item || typeof item !== 'object') {
+          errors.push(`${index + 1}件目：オブジェクト形式じゃないためスキップしたよ`);
+          return;
+        }
+
+        const term = String(item.term ?? item.front ?? item.word ?? '').trim();
+        const meaning = String(item.meaning ?? item.back ?? item.translation ?? '').trim();
+
+        if (!term || !meaning) {
+          errors.push(`${index + 1}件目：term と meaning は必須だよ（term="${term}"）`);
+          return;
+        }
+
+        words.push(normalizeWordRecord(item, index));
+      });
+
+      return { words, errors, format: 'json' };
+    } catch (err) {
+      return {
+        words: [],
+        errors: [`JSONの構文エラーだよ：${err.message}`],
+        format: 'json',
+      };
+    }
+  }
+
+  // 2. TSV 判定（タブが含まれる場合）
+  if (trimmed.includes('\t')) {
+    const lines = trimmed.split(/\r?\n/).filter((line) => line.trim() !== '');
+    if (lines.length === 0) {
+      return { words: [], errors: ['TSVの行が見つからないよ'], format: 'tsv' };
     }
 
+    const defaultHeaders = [
+      'term',
+      'meaning',
+      'reading',
+      'genre',
+      'tags',
+      'pos',
+      'etymology',
+      'example',
+      'exampleTranslation',
+      'memo',
+      'lang',
+    ];
+
+    const firstCells = lines[0].split('\t').map((c) => c.trim());
+    const hasHeader = firstCells.includes('term') && firstCells.includes('meaning');
+    const headers = hasHeader ? firstCells : defaultHeaders;
+    const dataLines = hasHeader ? lines.slice(1) : lines;
+
+    const words = [];
+    dataLines.forEach((line, idx) => {
+      const cells = line.split('\t');
+      const rowObj = {};
+      headers.forEach((key, colIdx) => {
+        rowObj[key] = cells[colIdx] ?? '';
+      });
+
+      const term = String(rowObj.term ?? '').trim();
+      const meaning = String(rowObj.meaning ?? '').trim();
+      if (!term || !meaning) {
+        errors.push(`${idx + 1}行目：term と meaning が空のためスキップしたよ`);
+        return;
+      }
+      words.push(normalizeWordRecord(rowObj, idx));
+    });
+
+    return { words, errors, format: 'tsv' };
+  }
+
+  return {
+    words: [],
+    errors: ['JSON配列 [ ... ] かタブ区切り（TSV）形式で貼ってね！'],
+    format: 'unknown',
+  };
+}
+
+/**
+ * 1単語レコードを正規化する
+ */
+function normalizeWordRecord(raw, index) {
+  const rawTags = raw.tags;
+  let tags = [];
+  if (Array.isArray(rawTags)) {
+    tags = rawTags.map((t) => String(t).trim()).filter(Boolean);
+  } else if (typeof rawTags === 'string') {
+    tags = rawTags
+      .split(/[|,、]/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+  }
+
+  const nowIso = new Date().toISOString();
+  const id =
+    typeof raw.id === 'string' && raw.id.trim() !== ''
+      ? raw.id.trim()
+      : `word_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 6)}`;
+
+  return {
+    id,
+    front: String(raw.term ?? raw.front ?? raw.word ?? '').trim(),
+    back: String(raw.meaning ?? raw.back ?? raw.translation ?? '').trim(),
+    reading: String(raw.reading ?? '').trim(),
+    genre: String(raw.genre ?? '未分類').trim() || '未分類',
+    tags,
+    pos: String(raw.pos ?? '').trim(),
+    etymology: String(raw.etymology ?? '').trim(),
+    example: String(raw.example ?? '').trim(),
+    exampleTranslation: String(raw.exampleTranslation ?? raw.example_translation ?? '').trim(),
+    memo: String(raw.memo ?? '').trim(),
+    lang: String(raw.lang ?? 'ko-KR').trim() || 'ko-KR',
+    // SRS 初期値
+    status: 'new',
+    interval: 0,
+    repetitions: 0,
+    nextReviewDate: nowIso,
+    updatedAt: nowIso,
+  };
+}
+
+/**
+ * 既存単語リストとインポート単語リストをマージ/上書き/スキップする
+ * @param {Array<Object>} existingWords
+ * @param {Array<Object>} incomingWords
+ * @param {{ mode?: 'overwrite' | 'skip' | 'merge' | 'add', keepSrs?: boolean }} options
+ */
+function applyImportedWords(existingWords, incomingWords, options = {}) {
+  const mode = options.mode ?? 'overwrite';
+  const keepSrs = options.keepSrs ?? true;
+
+  const result = [...existingWords];
+  const byId = new Map(result.map((w, idx) => [w.id, idx]));
+  const byTermGenre = new Map(
+    result.map((w, idx) => [`${w.term.toLowerCase()}::${w.genre}`, idx])
+  );
+
+  let addedCount = 0;
+  let updatedCount = 0;
+  let skippedCount = 0;
+
+  for (const incoming of incomingWords) {
+    const termGenreKey = `${incoming.term.toLowerCase()}::${incoming.genre}`;
+    const matchedIdx = byId.has(incoming.id)
+      ? byId.get(incoming.id)
+      : byTermGenre.get(termGenreKey);
+
+    if (matchedIdx === undefined) {
+      result.push(incoming);
+      byId.set(incoming.id, result.length - 1);
+      byTermGenre.set(termGenreKey, result.length - 1);
+      addedCount += 1;
+      continue;
+    }
+
+    if (mode === 'skip') {
+      skippedCount += 1;
+      continue;
+    }
+
+    const existing = result[matchedIdx];
+
+    if (mode === 'add') {
+      const cloned = {
+        ...incoming,
+        id: `${incoming.id}_copy_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+      };
+      result.push(cloned);
+      addedCount += 1;
+      continue;
+    }
+
+    const srsFields = keepSrs
+      ? {
+          status: existing.status,
+          interval: existing.interval,
+          repetitions: existing.repetitions,
+          nextReviewDate: existing.nextReviewDate,
+        }
+      : {};
+
+    if (mode === 'merge') {
+      const mergedTags = Array.from(new Set([...(existing.tags ?? []), ...(incoming.tags ?? [])]));
+      const mergedMemo = [existing.memo, incoming.memo]
+        .filter((m) => m && m.trim())
+        .filter((m, i, arr) => arr.indexOf(m) === i)
+        .join('\n');
+
+      result[matchedIdx] = {
+        ...existing,
+        ...incoming,
+        id: existing.id,
+        meaning: incoming.meaning || existing.meaning,
+        reading: incoming.reading || existing.reading,
+        pos: incoming.pos || existing.pos,
+        etymology: incoming.etymology || existing.etymology,
+        example: incoming.example || existing.example,
+        exampleTranslation: incoming.exampleTranslation || existing.exampleTranslation,
+        tags: mergedTags,
+        memo: mergedMemo,
+        ...srsFields,
+        updatedAt: new Date().toISOString(),
+      };
+      updatedCount += 1;
+      continue;
+    }
+
+    // mode === 'overwrite'
+    result[matchedIdx] = {
+      ...existing,
+      ...incoming,
+      id: existing.id,
+      ...srsFields,
+      updatedAt: new Date().toISOString(),
+    };
+    updatedCount += 1;
+  }
+
+  return {
+    words: result,
+    summary: { addedCount, updatedCount, skippedCount, total: result.length },
+  };
+}
     function normalizeImportedWord(item) {
       return {
         id: item.id || ('ko_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
