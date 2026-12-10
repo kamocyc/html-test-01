@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ことばもも - 韓国語単語ポケット</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts (Zen Maru Gothic & M PLUS Rounded 1c) -->
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Zen Maru Gothic', 'M PLUS Rounded 1c', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffeaf1;
+      color: #4a3540;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* スクロールバー非表示 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* パステルピンクのカスタムシャドウ */
+    .shadow-pink-soft {
+      box-shadow: 0 6px 20px -4px rgba(244, 93, 150, 0.12);
+    }
+    .shadow-pink-btn {
+      box-shadow: 0 6px 16px -3px rgba(244, 93, 150, 0.35);
+    }
+    /* 例文内のタップ可能単語のスタイル */
+    .tappable-word {
+      display: inline-block;
+      padding: 0 3px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border-bottom: 1.5px dashed #f9a8d4;
+    }
+    .tappable-word:hover, .tappable-word:active {
+      background-color: #ffe4ef;
+      color: #db2777;
+    }
+    .tappable-word.registered {
+      border-bottom: 2px solid #f45d96;
+      background-color: rgba(255, 228, 239, 0.45);
+      font-weight: 700;
+    }
+    /* ボトムシート・モーダルアニメーション */
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-card {
+      animation: fadeInScale 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex justify-center min-h-screen">
+
+  <!-- スマホフレームコンテナ (最大幅480px) -->
+  <div id="app-container" class="w-full max-w-[480px] bg-[#fff5f8] min-h-screen flex flex-col shadow-2xl relative overflow-hidden border-x border-[#ffd6e4]">
+
+    <!-- トップヘッダー -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-[#ffd6e4] px-4 py-3 flex items-center justify-between sticky top-0 z-20">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-[#ff7aa8] to-[#f45d96] flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+        </div>
+        <div>
+          <h1 id="header-title" class="font-black text-base tracking-tight text-[#4a3540] leading-none">ことばもも</h1>
+          <p id="header-voice-badge" class="text-[10px] text-[#b87a93] mt-0.5 flex items-center gap-1">
+            <i data-lucide="volume-2" class="w-2.5 h-2.5 text-[#f45d96]"></i>
+            <span id="active-voice-label">音声準備中...</span>
+          </p>
+        </div>
+      </div>
+      <div id="header-actions" class="flex items-center gap-1.5">
+        <!-- 動的ボタン配置エリア -->
+      </div>
+    </header>
+
+    <!-- メインコンテンツエリア -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-24 px-4 pt-4">
+      <!-- JavaScriptで各画面を描画 -->
+    </main>
+
+    <!-- ボトムナビゲーション（学習中以外表示） -->
+    <nav id="bottom-nav" class="bg-white/95 backdrop-blur-md border-t border-[#ffd6e4] px-2 py-2 flex justify-around items-center fixed bottom-0 w-full max-w-[480px] z-20 pb-safe">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#f45d96] transition">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[11px] font-bold">ホーム</span>
+      </button>
+      <button onclick="switchTab('words')" data-tab="words" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#b87a93] hover:text-[#f45d96] transition">
+        <i data-lucide="book-heart" class="w-5 h-5"></i>
+        <span class="text-[11px] font-bold">単語帳</span>
+      </button>
+      <button onclick="switchTab('import')" data-tab="import" class="nav-btn flex flex-col items-center gap-1 py-1 px-4 rounded-2xl text-[#b87a93] hover:text-[#f45d96] transition">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="text-[11px] font-bold">データ・設定</span>
+      </button>
+    </nav>
+
+    <!-- 例文タップ辞書ボトムシート -->
+    <div id="dict-modal" class="fixed inset-0 bg-[#4a3540]/40 backdrop-blur-[2px] z-50 hidden flex-col justify-end items-center" onclick="closeDictModal(event)">
+      <div class="w-full max-w-[480px] bg-white rounded-t-3xl p-5 shadow-2xl border-t border-[#ffd6e4] animate-slide-up" onclick="event.stopPropagation()">
+        <div class="w-10 h-1.5 bg-[#ffd6e4] rounded-full mx-auto mb-4"></div>
+        <div id="dict-modal-content"></div>
+        <button onclick="closeDictModal()" class="mt-5 w-full py-3 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#9e476b] font-bold rounded-full text-sm transition">
+          とじる
+        </button>
+      </div>
+    </div>
+
+    <!-- 単語詳細＆メモ編集モーダル -->
+    <div id="detail-modal" class="fixed inset-0 bg-[#4a3540]/45 backdrop-blur-[2px] z-40 hidden flex-col justify-end items-center" onclick="closeDetailModal(event)">
+      <div class="w-full max-w-[480px] bg-[#fff5f8] rounded-t-3xl max-h-[88vh] flex flex-col shadow-2xl border-t border-[#ffd6e4] animate-slide-up" onclick="event.stopPropagation()">
+        <div class="p-4 pb-2 bg-white rounded-t-3xl border-b border-[#ffd6e4] shrink-0">
+          <div class="w-10 h-1.5 bg-[#ffd6e4] rounded-full mx-auto mb-3"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-[#f45d96] flex items-center gap-1">
+              <i data-lucide="book-open-check" class="w-4 h-4"></i>
+              単語のすべての詳細
+            </span>
+            <button onclick="closeDetailModal()" class="p-1.5 rounded-full bg-[#ffeaf1] text-[#9e476b] hover:bg-[#ffd6e4]">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div id="detail-modal-content" class="p-4 overflow-y-auto no-scrollbar space-y-3.5 flex-1"></div>
+      </div>
+    </div>
+
+    <!-- 音声設定モーダル -->
+    <div id="voice-modal" class="fixed inset-0 bg-[#4a3540]/45 backdrop-blur-[2px] z-50 hidden flex-col justify-end items-center" onclick="closeVoiceModal(event)">
+      <div class="w-full max-w-[480px] bg-white rounded-t-3xl p-5 shadow-2xl border-t border-[#ffd6e4] animate-slide-up" onclick="event.stopPropagation()">
+        <div class="w-10 h-1.5 bg-[#ffd6e4] rounded-full mx-auto mb-4"></div>
+        <div id="voice-modal-content"></div>
+        <button onclick="closeVoiceModal()" class="mt-4 w-full py-3 bg-[#f45d96] text-white font-bold rounded-full text-sm shadow-pink-btn transition">
+          完了
+        </button>
+      </div>
+    </div>
+
+    <!-- トースト通知 -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 bg-[#4a3540]/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-200 flex items-center gap-2 whitespace-nowrap">
+      <i data-lucide="heart" class="w-3.5 h-3.5 text-[#ff7aa8] fill-current"></i>
+      <span id="toast-msg">メッセージ</span>
+    </div>
+
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 初期サンプルデータ (韓国語のみ・12語) & 定数
+    // ==========================================
+    const STORAGE_KEY = 'kotoba_momo_korean_v2';
+    const SETTINGS_KEY = 'kotoba_momo_settings_v2';
+
+    // 間隔反復のステップ（日数）
+    const SRS_INTERVALS = [0, 1, 3, 7, 14, 30];
+
+    const SAMPLE_WORDS = [
+      {
+        id: 'ko_1',
+        front: '설레다',
+        back: 'ときめく、ワクワクする、胸が躍る',
+        reading: 'ソルレダ',
+        genre: '感情・形容詞',
+        tags: ['動詞', 'ドラマ頻出', 'TOPIK中級'],
+        pos: '動詞 (해요体: 설레요 / 連体形: 설레는)',
+        etymology: '心が落ち着かず波立つ様子を表す韓国固有語。旅行前や恋のドキドキによく使われる。',
+        example: '내일 여행을 생각하니 마음이 설레요.',
+        exampleTranslation: '明日の旅行を考えると心がときめきます。',
+        memo: '「설레발（大騒ぎ）」と関連づけて覚えると忘れにくい！',
+        lang: 'ko-KR',
+        status: 'new',
+        intervalIndex: 0,
+        repetitions: 0,
+        nextReviewDate: Date.now() - 1000 * 60 * 60 * 3 // 3時間前に期限到来
+      },
+      {
+        id: 'ko_2',
+        front: '마음',
+        back: '心、気持ち、思い',
+        reading: 'マウム',
+        genre: '感情・形容詞',
+        tags: ['名詞', '基本', 'TOPIK初級'],
+        pos: '名詞 (縮約形: 맘)',
+        etymology: '韓国固有語。感情・思考・意志など幅広い「こころ」を表す超重要単語。',
+        example: '따뜻한 마음에 정말 감사해요.',
+        exampleTranslation: '温かい気持ちに本当に感謝します。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'learning',
+        intervalIndex: 1,
+        repetitions: 1,
+        nextReviewDate: Date.now() - 1000 * 60 * 30 // 30分前に期限到来
+      },
+      {
+        id: 'ko_3',
+        front: '여행',
+        back: '旅行、旅',
+        reading: 'ヨヘン',
+        genre: '旅行・交通',
+        tags: ['名詞', '基本', 'お出かけ'],
+        pos: '名詞 (動詞化: 여행하다)',
+        etymology: '漢字語「旅行」の韓国語読み。旅（여）＋行（행）。',
+        example: '친구와 함께 한국 여행을 가고 싶어요.',
+        exampleTranslation: '友達と一緒に韓国旅行に行きたいです。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'new',
+        intervalIndex: 0,
+        repetitions: 0,
+        nextReviewDate: Date.now() - 1000 * 60 * 10 // 10分前に期限到来
+      },
+      {
+        id: 'ko_4',
+        front: '고맙다',
+        back: 'ありがたい、感謝している',
+        reading: 'コマプタ',
+        genre: '日常会話',
+        tags: ['形容詞', 'ㅂ不規則', '挨拶'],
+        pos: '形容詞 (해요体: 고마워요 / 尊敬: 고맙습니다)',
+        etymology: '韓国固有語。親しい間柄や少し丁寧な場面で温かみのある感謝を伝えるときに使う。',
+        example: '항상 친절하게 도와줘서 고마워요.',
+        exampleTranslation: 'いつも親切に手伝ってくれてありがとう。',
+        memo: 'ㅂが우に変わる不規則活用（고맙 + 어요 → 고마워요）に注意！',
+        lang: 'ko-KR',
+        status: 'learning',
+        intervalIndex: 2,
+        repetitions: 2,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 5 // 5時間後（期限前だが優先度高め）
+      },
+      {
+        id: 'ko_5',
+        front: '따뜻하다',
+        back: '温かい、暖かい',
+        reading: 'ッタットゥッタダ',
+        genre: '感情・形容詞',
+        tags: ['形容詞', '天気・温度', 'TOPIK初級'],
+        pos: '形容詞 (해요体: 따뜻해요 / 連体形: 따뜻한)',
+        etymology: '気温の暖かさだけでなく、人の心や言葉の温もりにも使える表現。',
+        example: '추운 날에는 따뜻한 커피가 최고예요.',
+        exampleTranslation: '寒い日には温かいコーヒーが最高です。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'new',
+        intervalIndex: 0,
+        repetitions: 0,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 12 // 12時間後
+      },
+      {
+        id: 'ko_6',
+        front: '분위기',
+        back: '雰囲気、ムード',
+        reading: 'プヌィギ',
+        genre: 'カフェ・食事',
+        tags: ['名詞', '漢字語', 'SNS頻出'],
+        pos: '名詞 (よく使う表現: 분위기가 좋다)',
+        etymology: '漢字語「雰囲気」の音読み。분（雰）＋위（囲）＋기（気）。連音化してプヌィギと発音。',
+        example: '이 카페는 분위기가 정말 예뻐요.',
+        exampleTranslation: 'このカフェは雰囲気が本当に可愛いです（素敵です）。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'learning',
+        intervalIndex: 1,
+        repetitions: 1,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 20 // 20時間後
+      },
+      {
+        id: 'ko_7',
+        front: '추천하다',
+        back: 'おすすめする、推薦する',
+        reading: 'チュチョナダ',
+        genre: 'カフェ・食事',
+        tags: ['動詞', '漢字語', '注文・買い物'],
+        pos: '動詞 (해요体: 추천해요 / 名詞形: 추천)',
+        etymology: '漢字語「推薦（추천）」＋하다。メニューや観光地を聞くときの定番表現。',
+        example: '가장 맛있는 메뉴를 추천해 주세요.',
+        exampleTranslation: '一番おいしいメニューをおすすめしてください。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'new',
+        intervalIndex: 0,
+        repetitions: 0,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 24 // 1日後
+      },
+      {
+        id: 'ko_8',
+        front: '길찾기',
+        back: '道案内、ルート検索',
+        reading: 'キルチャッキ',
+        genre: '旅行・交通',
+        tags: ['名詞', 'アプリ', '旅行必須'],
+        pos: '名詞 (길「道」＋ 찾기「探し」)',
+        etymology: '길（道）と 찾다（探す）の名詞形 찾기 が合わさった複合語。韓国の地図アプリの基本機能名。',
+        example: '지도로 길찾기를 하면 아주 편리해요.',
+        exampleTranslation: '地図でルート検索をするととても便利です。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'new',
+        intervalIndex: 0,
+        repetitions: 0,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 30
+      },
+      {
+        id: 'ko_9',
+        front: '예쁘다',
+        back: 'きれいだ、かわいい、美しい',
+        reading: 'イェップダ',
+        genre: '日常会話',
+        tags: ['形容詞', 'ㅡ不規則', '基本'],
+        pos: '形容詞 (해요体: 예뻐요 / 連体形: 예쁜)',
+        etymology: '韓国固有語。景色・雑貨・服・人など「かわいい・きれい」に幅広く使える褒め言葉。',
+        example: '봄에는 벚꽃이 피어서 거리가 예뻐요.',
+        exampleTranslation: '春には桜が咲いて通りがきれいです。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'mastered',
+        intervalIndex: 4,
+        repetitions: 4,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 24 * 12
+      },
+      {
+        id: 'ko_10',
+        front: '주문하다',
+        back: '注文する、オーダーする',
+        reading: 'チュムナダ',
+        genre: 'カフェ・食事',
+        tags: ['動詞', '漢字語', '基本'],
+        pos: '動詞 (해요体: 주문해요 / 名詞形: 주문)',
+        etymology: '漢字語「注文（주문）」＋하다。カフェや食堂で真っ先に使う必須動詞。',
+        example: '키오스크에서 음료를 주문했어요.',
+        exampleTranslation: 'キオスク（タッチパネル）で飲み物を注文しました。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'learning',
+        intervalIndex: 2,
+        repetitions: 2,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 48
+      },
+      {
+        id: 'ko_11',
+        front: '기다리다',
+        back: '待つ、待ちわびる',
+        reading: 'キダリダ',
+        genre: '日常会話',
+        tags: ['動詞', '基本', 'TOPIK初級'],
+        pos: '動詞 (해요体: 기다려요 / 丁寧: 기다리세요)',
+        etymology: '韓国固有語。「잠시만 기다려 주세요（少々お待ちください）」は超頻出フレーズ。',
+        example: '조금만 기다려 주시면 금방 준비해 드릴게요.',
+        exampleTranslation: '少しだけお待ちいただければすぐにご用意いたしますね。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'new',
+        intervalIndex: 0,
+        repetitions: 0,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 60
+      },
+      {
+        id: 'ko_12',
+        front: '추억',
+        back: '思い出、追憶',
+        reading: 'チュオク',
+        genre: '感情・形容詞',
+        tags: ['名詞', '漢字語', 'エモい'],
+        pos: '名詞 (動詞化: 추억하다)',
+        etymology: '漢字語「追憶（추억）」の音読み。楽しい過去や旅行の記憶を振り返るときに使う。',
+        example: '한국 여행에서 소중한 추억을 많이 만들었어요.',
+        exampleTranslation: '韓国旅行で大切な思い出をたくさん作りました。',
+        memo: '',
+        lang: 'ko-KR',
+        status: 'new',
+        intervalIndex: 0,
+        repetitions: 0,
+        nextReviewDate: Date.now() + 1000 * 60 * 60 * 72
+      }
+    ];
+
+    // アプリ全体の状態
+    let state = {
+      words: [],
+      currentTab: 'home', // 'home', 'words', 'import', 'study'
+      // 音声設定
+      tts: {
+        voices: [],
+        selectedVoiceURI: '',
+        rate: 0.95
+      },
+      // 学習設定
+      studyConfig: {
+        direction: 'front-to-back', // 'front-to-back' | 'back-to-front' (card & choiceのみ有効)
+        mode: 'card', // 'card' | 'choice' | 'typing' | 'listening'
+        reviewBatchSize: 10 // 10 | 20 | 9999(すべて)
+      },
+      // フィルタ設定（ジャンル・タグ指定モード用）
+      filter: {
+        genre: 'ALL',
+        tags: [],
+        status: 'ALL' // 'ALL' | 'new' | 'learning' | 'mastered'
+      },
+      // 現在の学習セッション
+      session: {
+        active: false,
+        type: 'priority', // 'priority' | 'custom'
+        queue: [],
+        currentIndex: 0,
+        isAnswered: false,
+        userAnswer: '',
+        isCorrect: null,
+        choices: [],
+        memoOpen: false
+      },
+      // 単語帳タブの検索・フィルタ
+      wordListFilter: {
+        search: '',
+        genre: 'ALL'
+      }
+    };
+
+    // ==========================================
+    // 2. 韓国語音声エンジン (Google 한국의 優先)
+    // ==========================================
+    function initTTS() {
+      if (!('speechSynthesis' in window)) {
+        updateVoiceBadgeText('音声非対応ブラウザ');
+        return;
+      }
+
+      const loadVoices = () => {
+        const allVoices = window.speechSynthesis.getVoices();
+        // 韓国語音声を抽出
+        const koVoices = allVoices.filter(v =>
+          v.lang.toLowerCase().includes('ko') ||
+          v.name.includes('한국') ||
+          v.name.toLowerCase().includes('korean')
+        );
+        state.tts.voices = koVoices.length > 0 ? koVoices : allVoices;
+
+        // 保存済みURIが有効ならそれを使う、なければ「Google 한국의」を最優先で自動選択
+        const savedStillExists = koVoices.some(v => v.voiceURI === state.tts.selectedVoiceURI);
+        if (!savedStillExists && koVoices.length > 0) {
+          const googleKo =
+            koVoices.find(v => v.name.includes('Google 한국의')) ||
+            koVoices.find(v => v.name.toLowerCase().includes('google') && v.lang.toLowerCase().includes('ko')) ||
+            koVoices.find(v => v.lang === 'ko-KR' || v.lang === 'ko_KR') ||
+            koVoices[0];
+          if (googleKo) {
+            state.tts.selectedVoiceURI = googleKo.voiceURI;
+            saveSettings();
+          }
+        }
+        updateVoiceBadge();
+      };
+
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function getSelectedKoreanVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const allVoices = window.speechSynthesis.getVoices();
+      return (
+        allVoices.find(v => v.voiceURI === state.tts.selectedVoiceURI) ||
+        allVoices.find(v => v.name.includes('Google 한국의')) ||
+        allVoices.find(v => v.lang.toLowerCase().includes('ko')) ||
+        null
+      );
+    }
+
+    function updateVoiceBadge() {
+      const voice = getSelectedKoreanVoice();
+      if (voice) {
+        updateVoiceBadgeText(`${voice.name} (${state.tts.rate}x)`);
+      } else {
+        updateVoiceBadgeText(`ko-KR 標準 (${state.tts.rate}x)`);
+      }
+    }
+
+    function updateVoiceBadgeText(text) {
+      const el = document.getElementById('active-voice-label');
+      if (el) el.textContent = text;
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('お使いのブラウザは音声読み上げに非対応です');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleanText = String(text || '').replace(/[\[\]]/g, '').trim();
+      if (!cleanText) return;
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'ko-KR';
+      utterance.rate = state.tts.rate || 0.95;
+
+      const selectedVoice = getSelectedKoreanVoice();
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // ==========================================
+    // 3. データ永続化 & 初期化
+    // ==========================================
+    function initData() {
+      const savedWords = localStorage.getItem(STORAGE_KEY);
+      if (savedWords) {
+        try {
+          state.words = JSON.parse(savedWords);
+        } catch (e) {
+          state.words = JSON.parse(JSON.stringify(SAMPLE_WORDS));
+        }
+      } else {
+        state.words = JSON.parse(JSON.stringify(SAMPLE_WORDS));
+        saveWords();
+      }
+
+      const savedSettings = localStorage.getItem(SETTINGS_KEY);
+      if (savedSettings) {
+        try {
+          const parsed = JSON.parse(savedSettings);
+          if (parsed.studyConfig) state.studyConfig = { ...state.studyConfig, ...parsed.studyConfig };
+          if (parsed.tts) state.tts = { ...state.tts, ...parsed.tts };
+        } catch (e) {}
+      }
+    }
+
+    function saveWords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.words));
+    }
+
+    function saveSettings() {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+        studyConfig: state.studyConfig,
+        tts: {
+          selectedVoiceURI: state.tts.selectedVoiceURI,
+          rate: state.tts.rate
+        }
+      }));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // ==========================================
+    // 4. 出題ルール（入力・音声は「意味→単語」固定）
+    // ==========================================
+    function isDirectionLocked() {
+      return state.studyConfig.mode === 'typing' || state.studyConfig.mode === 'listening';
+    }
+
+    // 現在のモードにおける実効方向を返す
+    function getEffectiveDirection() {
+      if (isDirectionLocked()) {
+        return 'back-to-front'; // 意味 → 単語 固定
+      }
+      return state.studyConfig.direction;
+    }
+
+    function setDirection(dir) {
+      if (isDirectionLocked()) return;
+      state.studyConfig.direction = dir;
+      saveSettings();
+      if (state.session.active && !state.session.isAnswered) {
+        prepareCurrentQuestion();
+      }
+      render();
+    }
+
+    function setStudyMode(mode) {
+      state.studyConfig.mode = mode;
+      // 入力・音声を選んだときは自動的に「意味→単語」へセット
+      if (mode === 'typing' || mode === 'listening') {
+        state.studyConfig.direction = 'back-to-front';
+      }
+      saveSettings();
+      if (state.session.active && !state.session.isAnswered) {
+        prepareCurrentQuestion();
+      }
+      render();
+    }
+
+    // ==========================================
+    // 5. 優先度計算 & 抽出ロジック
+    // ==========================================
+    // 期限が来ていなくても優先度が高い順に並べ替える
+    function getPrioritySortedWords() {
+      const now = Date.now();
+      return [...state.words].sort((a, b) => {
+        const aDue = (a.nextReviewDate || 0) <= now;
+        const bDue = (b.nextReviewDate || 0) <= now;
+
+        // 1. 期限到来済みを最優先（期限が古い順）
+        if (aDue && !bDue) return -1;
+        if (!aDue && bDue) return 1;
+        if (aDue && bDue) {
+          return (a.nextReviewDate || 0) - (b.nextReviewDate || 0);
+        }
+
+        // 2. 期限未到来の場合：復習間隔が短い(定着度が低い)ものを優先し、次に次回予定が近い順
+        const intervalDiff = (a.intervalIndex || 0) - (b.intervalIndex || 0);
+        if (intervalDiff !== 0) return intervalDiff;
+
+        return (a.nextReviewDate || 0) - (b.nextReviewDate || 0);
+      });
+    }
+
+    function getOverdueCount() {
+      const now = Date.now();
+      return state.words.filter(w => (w.nextReviewDate || 0) <= now).length;
+    }
+
+    function getFilteredCustomWords() {
+      return state.words.filter(w => {
+        if (state.filter.genre !== 'ALL' && w.genre !== state.filter.genre) return false;
+        if (state.filter.status !== 'ALL' && w.status !== state.filter.status) return false;
+        if (state.filter.tags.length > 0) {
+          const wordTags = w.tags || [];
+          const hasAllTags = state.filter.tags.every(t => wordTags.includes(t));
+          if (!hasAllTags) return false;
+        }
+        return true;
+      });
+    }
+
+    // ==========================================
+    // 6. ナビゲーション＆メイン描画
+    // ==========================================
+    function switchTab(tab) {
+      state.currentTab = tab;
+      state.session.active = (tab === 'study');
+
+      const bottomNav = document.getElementById('bottom-nav');
+      if (tab === 'study') {
+        bottomNav.classList.add('hidden');
+      } else {
+        bottomNav.classList.remove('hidden');
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          if (btn.dataset.tab === tab) {
+            btn.classList.remove('text-[#b87a93]');
+            btn.classList.add('text-[#f45d96]');
+          } else {
+            btn.classList.add('text-[#b87a93]');
+            btn.classList.remove('text-[#f45d96]');
+          }
+        });
+      }
+
+      render();
+    }
+
+    function render() {
+      const main = document.getElementById('main-content');
+      const headerTitle = document.getElementById('header-title');
+      const headerActions = document.getElementById('header-actions');
+
+      // 右上に音声設定ボタンを常設（学習中は終了ボタンも追加）
+      if (state.currentTab === 'study') {
+        headerTitle.textContent = state.session.type === 'priority' ? '優先度順レビュー' : 'ジャンル・タグ学習';
+        headerActions.innerHTML = `
+          <button onclick="openVoiceModal()" class="p-2 rounded-full bg-[#ffeaf1] text-[#f45d96] hover:bg-[#ffd6e4]" title="音声設定">
+            <i data-lucide="settings-2" class="w-4 h-4"></i>
+          </button>
+          <button onclick="exitStudy()" class="text-xs font-bold text-[#9e476b] bg-[#ffeaf1] hover:bg-[#ffd6e4] px-3 py-1.5 rounded-full flex items-center gap-1">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>終了
+          </button>
+        `;
+      } else {
+        headerTitle.textContent = 'ことばもも';
+        headerActions.innerHTML = `
+          <button onclick="openVoiceModal()" class="text-[11px] font-bold text-[#9e476b] bg-[#ffeaf1] hover:bg-[#ffd6e4] px-2.5 py-1.5 rounded-full flex items-center gap-1 transition">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+            <span>音声設定</span>
+          </button>
+        `;
+      }
+
+      if (state.currentTab === 'home') {
+        main.innerHTML = renderHomeView();
+      } else if (state.currentTab === 'study') {
+        main.innerHTML = renderStudyView();
+      } else if (state.currentTab === 'words') {
+        main.innerHTML = renderWordsView();
+      } else if (state.currentTab === 'import') {
+        main.innerHTML = renderImportView();
+      }
+
+      lucide.createIcons();
+    }
+
+    // ==========================================
+    // 7. ホーム画面
+    // ==========================================
+    function renderHomeView() {
+      const overdueCount = getOverdueCount();
+      const customWords = getFilteredCustomWords();
+      const genres = [...new Set(state.words.map(w => w.genre).filter(Boolean))];
+      const availableTags = [...new Set(
+        state.words
+          .filter(w => state.filter.genre === 'ALL' || w.genre === state.filter.genre)
+          .flatMap(w => w.tags || [])
+      )];
+
+      const masteredCount = state.words.filter(w => w.status === 'mastered').length;
+      const learningCount = state.words.filter(w => w.status === 'learning').length;
+      const newCount = state.words.filter(w => w.status === 'new').length;
+
+      const locked = isDirectionLocked();
+      const effectiveDir = getEffectiveDirection();
+
+      return `
+        <div class="space-y-4 animate-card">
+          <!-- 学習進捗ミニカード -->
+          <div class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#ffd6e4] flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-[#b87a93] font-bold">マイ韓国語単語帳</p>
+              <p class="text-2xl font-black text-[#4a3540]">${state.words.length}<span class="text-xs font-bold text-[#b87a93] ml-1">語</span></p>
+            </div>
+            <div class="flex gap-1.5 text-center">
+              <div class="bg-[#fff5f8] border border-[#ffe4ef] px-2.5 py-1.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-[#b87a93]">未学習</span>
+                <span class="font-black text-sm text-[#6d4c5b]">${newCount}</span>
+              </div>
+              <div class="bg-[#fff7ed] border border-[#ffedd5] px-2.5 py-1.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-[#ea580c]">学習中</span>
+                <span class="font-black text-sm text-[#ea580c]">${learningCount}</span>
+              </div>
+              <div class="bg-[#fdf2f8] border border-[#fbcfe8] px-2.5 py-1.5 rounded-2xl">
+                <span class="block text-[10px] font-bold text-[#db2777]">習得済</span>
+                <span class="font-black text-sm text-[#db2777]">${masteredCount}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 出題スタイル設定カード -->
+          <div class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#ffd6e4] space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 text-xs font-black text-[#6d4c5b]">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+                <span>出題モード設定</span>
+              </div>
+              ${locked ? `
+                <span class="text-[10px] font-bold bg-[#ffeaf1] text-[#db2777] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <i data-lucide="lock" class="w-2.5 h-2.5"></i>意味→単語 固定
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- 回答方式 4種 -->
+            <div class="grid grid-cols-4 gap-1.5">
+              ${[
+                { id: 'card', label: 'カード', icon: 'layers' },
+                { id: 'choice', label: '4択', icon: 'list-checks' },
+                { id: 'typing', label: '入力', icon: 'keyboard' },
+                { id: 'listening', label: '音声', icon: 'headphones' }
+              ].map(m => `
+                <button onclick="setStudyMode('${m.id}')" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-2xl border-2 text-xs font-bold transition ${state.studyConfig.mode === m.id ? 'border-[#f45d96] bg-[#ffeaf1] text-[#db2777]' : 'border-[#ffe4ef] bg-[#fff9fb] text-[#9e7386] hover:bg-[#ffeaf1]/50'}">
+                  <i data-lucide="${m.icon}" class="w-4 h-4 mb-1"></i>
+                  <span>${m.label}</span>
+                </button>
+              `).join('')}
+            </div>
+            
+            <!-- 出題方向（入力・音声時はロック表示） -->
+            ${locked ? `
+              <div class="bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl py-2 px-3 text-center text-xs font-bold text-[#9e476b] flex items-center justify-center gap-1.5">
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+                <span>${state.studyConfig.mode === 'listening' ? '音声（タグヒント付） → 韓国語単語' : '日本語の意味 → 韓国語単語を入力'}</span>
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 gap-1.5 bg-[#ffeaf1] p-1 rounded-2xl">
+                <button onclick="setDirection('front-to-back')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${effectiveDir === 'front-to-back' ? 'bg-white text-[#db2777] shadow-xs' : 'text-[#9e7386]'}">
+                  表 → 裏 (韓国語→意味)
+                </button>
+                <button onclick="setDirection('back-to-front')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${effectiveDir === 'back-to-front' ? 'bg-white text-[#db2777] shadow-xs' : 'text-[#9e7386]'}">
+                  裏 → 表 (意味→韓国語)
+                </button>
+              </div>
+            `}
+          </div>
+
+          <!-- モード1: 優先度順・復習モード（期限前でもいつでも復習OK） -->
+          <div class="bg-gradient-to-br from-[#ff85b3] via-[#f45d96] to-[#e04882] rounded-3xl p-5 text-white shadow-pink-btn relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-1">
+                <span class="bg-white/25 backdrop-blur-sm text-[11px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                  <i data-lucide="flame" class="w-3 h-3"></i>
+                  優先度順・間隔反復
+                </span>
+                <select onchange="updateBatchSize(this.value)" class="bg-white/20 text-white text-[11px] font-bold rounded-full px-2.5 py-1 border border-white/30 focus:outline-none">
+                  <option value="5" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 5 ? 'selected' : ''}>5問ずつ</option>
+                  <option value="10" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 10 ? 'selected' : ''}>10問ずつ</option>
+                  <option value="20" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 20 ? 'selected' : ''}>20問ずつ</option>
+                  <option value="9999" class="text-slate-800" ${state.studyConfig.reviewBatchSize == 9999 ? 'selected' : ''}>全単語</option>
+                </select>
+              </div>
+              <h2 class="text-lg font-black mt-1.5">優先度の高い順から復習</h2>
+              <p class="text-xs text-pink-50 mt-0.5 leading-relaxed">
+                期限が来た単語はもちろん、期限前でも定着度が低い順にいつでも復習できます♪
+              </p>
+              
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="bg-white/15 rounded-2xl px-3 py-1.5">
+                  <span class="block text-[10px] text-pink-100">期限到来中</span>
+                  <span class="text-xl font-black">${overdueCount}<span class="text-xs font-bold ml-0.5">語</span></span>
+                </div>
+                <button onclick="startSession('priority')" ${state.words.length === 0 ? 'disabled' : ''} class="bg-white text-[#db2777] disabled:bg-white/50 font-black text-sm px-5 py-3.5 rounded-full shadow-md active:scale-95 transition flex items-center gap-1.5">
+                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                  <span>復習スタート</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- モード2: ジャンル・タグ指定モード -->
+          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] space-y-4">
+            <div>
+              <h2 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
+                <i data-lucide="filter" class="w-4 h-4 text-[#f45d96]"></i>
+                ジャンル・タグ指定学習
+              </h2>
+              <p class="text-xs text-[#b87a93] mt-0.5">好きなテーマや学習状態で絞り込んで特訓</p>
+            </div>
+
+            <!-- ジャンル選択 -->
+            <div>
+              <label class="block text-[11px] font-bold text-[#9e7386] mb-1.5">ジャンル</label>
+              <select onchange="updateFilterGenre(this.value)" class="w-full bg-[#fff5f8] border border-[#ffd6e4] text-[#4a3540] text-sm rounded-2xl px-3.5 py-2.5 font-bold focus:outline-none focus:border-[#f45d96]">
+                <option value="ALL" ${state.filter.genre === 'ALL' ? 'selected' : ''}>すべてのジャンル</option>
+                ${genres.map(g => `<option value="${escapeHtml(g)}" ${state.filter.genre === g ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
+              </select>
+            </div>
+
+            <!-- 学習状態フィルタ -->
+            <div>
+              <label class="block text-[11px] font-bold text-[#9e7386] mb-1.5">学習状態</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${[
+                  { id: 'ALL', label: 'すべて' },
+                  { id: 'new', label: '未学習' },
+                  { id: 'learning', label: '学習中' },
+                  { id: 'mastered', label: '習得済' }
+                ].map(st => `
+                  <button onclick="updateFilterStatus('${st.id}')" class="py-1.5 rounded-full text-xs font-bold transition ${state.filter.status === st.id ? 'bg-[#f45d96] text-white shadow-xs' : 'bg-[#fff5f8] text-[#9e7386] border border-[#ffd6e4]'}">
+                    ${st.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- タグ複数選択 -->
+            ${availableTags.length > 0 ? `
+              <div>
+                <label class="block text-[11px] font-bold text-[#9e7386] mb-1.5">タグ絞り込み（複数選択OK）</label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${availableTags.map(tag => {
+                    const isSelected = state.filter.tags.includes(tag);
+                    return `
+                      <button onclick="toggleFilterTag('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-bold transition ${isSelected ? 'bg-[#db2777] text-white shadow-xs' : 'bg-[#ffeaf1] text-[#9e476b] hover:bg-[#ffd6e4]'}">
+                        #${escapeHtml(tag)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-2 border-t border-[#ffe4ef] flex items-center justify-between">
+              <span class="text-xs font-bold text-[#9e7386]">対象: <strong class="text-[#db2777] text-sm">${customWords.length}</strong> 語</span>
+              <button onclick="startSession('custom')" ${customWords.length === 0 ? 'disabled' : ''} class="bg-[#4a3540] hover:bg-[#36252e] disabled:bg-[#f3dce4] disabled:text-[#b87a93] text-white font-bold text-sm px-5 py-3 rounded-full transition active:scale-95 flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#ff9ec1]"></i>
+                <span>この条件で学習</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateBatchSize(val) {
+      state.studyConfig.reviewBatchSize = parseInt(val, 10) || 10;
+      saveSettings();
+    }
+
+    function updateFilterGenre(genre) {
+      state.filter.genre = genre;
+      state.filter.tags = [];
+      render();
+    }
+
+    function updateFilterStatus(status) {
+      state.filter.status = status;
+      render();
+    }
+
+    function toggleFilterTag(tag) {
+      const idx = state.filter.tags.indexOf(tag);
+      if (idx >= 0) {
+        state.filter.tags.splice(idx, 1);
+      } else {
+        state.filter.tags.push(tag);
+      }
+      render();
+    }
+
+    // ==========================================
+    // 8. 学習セッション＆出題ロジック
+    // ==========================================
+    function startSession(type) {
+      let targetWords = [];
+      if (type === 'priority') {
+        const sorted = getPrioritySortedWords();
+        targetWords = sorted.slice(0, state.studyConfig.reviewBatchSize);
+      } else {
+        targetWords = [...getFilteredCustomWords()].sort(() => Math.random() - 0.5);
+      }
+
+      if (targetWords.length === 0) {
+        showToast('対象の単語がありません');
+        return;
+      }
+
+      state.session = {
+        active: true,
+        type: type,
+        queue: targetWords,
+        currentIndex: 0,
+        isAnswered: false,
+        userAnswer: '',
+        isCorrect: null,
+        choices: [],
+        memoOpen: false
+      };
+
+      prepareCurrentQuestion();
+      switchTab('study');
+    }
+
+    function exitStudy() {
+      state.session.active = false;
+      switchTab('home');
+    }
+
+    function prepareCurrentQuestion() {
+      const currentWord = state.session.queue[state.session.currentIndex];
+      if (!currentWord) return;
+
+      state.session.isAnswered = false;
+      state.session.userAnswer = '';
+      state.session.isCorrect = null;
+      state.session.memoOpen = false;
+
+      // 音声モードの場合は自動再生
+      if (state.studyConfig.mode === 'listening') {
+        setTimeout(() => speakText(currentWord.front), 250);
+      }
+
+      // 4択モード用の選択肢生成
+      if (state.studyConfig.mode === 'choice') {
+        const isFrontToBack = getEffectiveDirection() === 'front-to-back';
+        const correctText = isFrontToBack ? currentWord.back : currentWord.front;
+        
+        let others = state.words.filter(w => w.id !== currentWord.id);
+        const sameGenre = others.filter(w => w.genre === currentWord.genre);
+        if (sameGenre.length >= 3) {
+          others = sameGenre;
+        }
+        
+        const shuffledOthers = [...others].sort(() => Math.random() - 0.5).slice(0, 3);
+        const choiceItems = [
+          { text: correctText, isCorrect: true },
+          ...shuffledOthers.map(w => ({
+            text: isFrontToBack ? w.back : w.front,
+            isCorrect: false
+          }))
+        ];
+        state.session.choices = choiceItems.sort(() => Math.random() - 0.5);
+      }
+    }
+
+    function renderStudyView() {
+      const { queue, currentIndex, isAnswered } = state.session;
+
+      // 全問完了画面
+      if (currentIndex >= queue.length) {
+        return `
+          <div class="flex flex-col items-center justify-center min-h-[75vh] text-center px-4 animate-card">
+            <div class="w-20 h-20 bg-[#ffeaf1] text-[#f45d96] rounded-full flex items-center justify-center mb-5 shadow-inner border border-[#ffd6e4]">
+              <i data-lucide="party-popper" class="w-10 h-10"></i>
+            </div>
+            <h2 class="text-2xl font-black text-[#4a3540]">おつかれさまでした！</h2>
+            <p class="text-xs font-bold text-[#9e7386] mt-2">今回の学習セッションをすべて完了しました♪</p>
+            <button onclick="exitStudy()" class="mt-8 w-full max-w-xs bg-[#f45d96] hover:bg-[#e04882] text-white font-black py-4 rounded-full shadow-pink-btn transition active:scale-95">
+              ホームに戻る
+            </button>
+          </div>
+        `;
+      }
+
+      // 最新の単語データ（メモ更新などを即反映するためDBから取得）
+      const queueItem = queue[currentIndex];
+      const word = state.words.find(w => w.id === queueItem.id) || queueItem;
+
+      const progressPercent = Math.round((currentIndex / queue.length) * 100);
+      const mode = state.studyConfig.mode;
+      const locked = isDirectionLocked();
+      const effectiveDir = getEffectiveDirection();
+      const isFrontToBack = effectiveDir === 'front-to-back';
+
+      // 出題テキストと正解テキスト
+      const questionText = isFrontToBack ? word.front : word.back;
+      const answerText = isFrontToBack ? word.back : word.front;
+
+      return `
+        <div class="flex flex-col min-h-[calc(100vh-76px)] justify-between pb-4 animate-card">
+          <!-- 上部：プログレスバー＆モード切替バー -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-bold text-[#9e7386]">
+              <span>問題 ${currentIndex + 1} / ${queue.length}</span>
+              <span class="bg-[#ffeaf1] text-[#db2777] px-2.5 py-0.5 rounded-full text-[11px]">${escapeHtml(word.genre || '未分類')}</span>
+            </div>
+            <div class="w-full bg-[#ffd6e4] h-2 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-[#ff85b3] to-[#f45d96] h-full transition-all duration-300 rounded-full" style="width: ${progressPercent}%"></div>
+            </div>
+
+            <!-- 学習中モード・方向ミニ切替バー -->
+            <div class="flex items-center justify-between gap-1 pt-1">
+              ${locked ? `
+                <span class="text-[10px] font-bold bg-[#ffeaf1] text-[#db2777] px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <i data-lucide="lock" class="w-2.5 h-2.5"></i>意味→単語
+                </span>
+              ` : `
+                <button onclick="setDirection('${isFrontToBack ? 'back-to-front' : 'front-to-back'}')" class="text-[11px] font-bold bg-white border border-[#ffd6e4] text-[#9e476b] px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <i data-lucide="arrow-left-right" class="w-3 h-3 text-[#f45d96]"></i>
+                  ${isFrontToBack ? '表→裏' : '裏→表'}
+                </button>
+              `}
+              <div class="flex gap-1 bg-[#ffeaf1] p-0.5 rounded-full">
+                ${[
+                  { id: 'card', label: 'カード' },
+                  { id: 'choice', label: '4択' },
+                  { id: 'typing', label: '入力' },
+                  { id: 'listening', label: '音声' }
+                ].map(m => `
+                  <button onclick="setStudyMode('${m.id}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold transition ${mode === m.id ? 'bg-white text-[#db2777] shadow-2xs' : 'text-[#9e7386]'}">
+                    ${m.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 中央：問題カードエリア -->
+          <div class="my-3 flex-1 flex flex-col justify-center">
+            <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] flex flex-col items-center text-center relative">
+              
+              <!-- 出題表示部分 -->
+              ${mode === 'listening' && !isAnswered ? `
+                <div class="py-4 flex flex-col items-center w-full">
+                  <span class="text-[10px] font-black tracking-wider px-3 py-0.5 rounded-full bg-[#ffeaf1] text-[#db2777] mb-3">
+                    リスニング（意味・単語を思い浮かべよう）
+                  </span>
+                  <button onclick="speakText('${escapeAttr(word.front)}')" class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#ff85b3] to-[#f45d96] text-white flex items-center justify-center shadow-pink-btn transition active:scale-90 mb-3">
+                    <i data-lucide="volume-2" class="w-9 h-9"></i>
+                  </button>
+                  <p class="text-xs font-bold text-[#9e7386]">タップして韓国語音声を再生</p>
+
+                  <!-- 音声モードのヒント：タグ表示 -->
+                  <div class="mt-4 w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl p-3">
+                    <span class="text-[10px] font-bold text-[#b87a93] flex items-center justify-center gap-1 mb-1.5">
+                      <i data-lucide="tag" class="w-3 h-3 text-[#f45d96]"></i>
+                      ヒント（タグ・ジャンル）
+                    </span>
+                    <div class="flex flex-wrap justify-center gap-1.5">
+                      <span class="text-[11px] font-bold bg-white border border-[#ffd6e4] text-[#9e476b] px-2.5 py-0.5 rounded-full">${escapeHtml(word.genre || '韓国語')}</span>
+                      ${(word.tags && word.tags.length > 0)
+                        ? word.tags.map(t => `<span class="text-[11px] font-bold bg-[#ffeaf1] text-[#db2777] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')
+                        : '<span class="text-[11px] text-[#b87a93]">タグなし</span>'
+                      }
+                    </div>
+                  </div>
+                </div>
+              ` : `
+                <div class="w-full py-1">
+                  <div class="flex items-center justify-center gap-2 mb-2">
+                    <span class="text-[10px] font-black tracking-wider px-2.5 py-0.5 rounded-full bg-[#ffeaf1] text-[#db2777]">
+                      ${isFrontToBack ? '韓国語 → 意味' : '意味 → 韓国語'}
+                    </span>
+                    ${(isFrontToBack || isAnswered) ? `
+                      <button onclick="speakText('${escapeAttr(word.front)}')" class="p-1.5 rounded-full bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#f45d96] transition" title="発音を聞く">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-black text-[#4a3540] break-words leading-snug">
+                    ${escapeHtml(questionText)}
+                  </h2>
+                  ${(isFrontToBack && word.reading) ? `<p class="text-xs text-[#b87a93] mt-1 font-bold">${escapeHtml(word.reading)}</p>` : ''}
+                </div>
+              `}
+
+              <!-- 回答前インタラクション（4択） -->
+              ${!isAnswered && mode === 'choice' ? `
+                <div class="w-full mt-5 space-y-2 text-left">
+                  ${state.session.choices.map((c, idx) => `
+                    <button onclick="submitChoice(${idx})" class="w-full p-3.5 rounded-2xl border-2 border-[#ffe4ef] hover:border-[#f45d96] bg-[#fff9fb] hover:bg-[#ffeaf1]/50 text-sm font-bold text-[#4a3540] transition active:scale-[0.99] flex items-center gap-3">
+                      <span class="w-6 h-6 rounded-full bg-[#ffeaf1] text-[#db2777] text-xs font-black flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <span class="break-words">${escapeHtml(c.text)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- 回答前インタラクション（入力：常に「意味 → 韓国語単語」） -->
+              ${!isAnswered && mode === 'typing' ? `
+                <form onsubmit="submitTyping(event)" class="w-full mt-5 space-y-3">
+                  <input 
+                    type="text" 
+                    id="typing-input"
+                    placeholder="韓国語（ハングル）を入力..."
+                    autocomplete="off" 
+                    autocorrect="off" 
+                    autocapitalize="off" 
+                    spellcheck="false"
+                    class="w-full px-4 py-3.5 rounded-2xl bg-[#fff5f8] border-2 border-[#ffd6e4] text-center text-lg font-black text-[#4a3540] focus:outline-none focus:border-[#f45d96] focus:bg-white"
+                  >
+                  <button type="submit" class="w-full py-3.5 bg-[#f45d96] hover:bg-[#e04882] text-white font-black rounded-full text-sm shadow-pink-btn active:scale-95 transition">
+                    回答をチェック
+                  </button>
+                </form>
+              ` : ''}
+
+              <!-- 回答後：答え＆詳細情報（品詞・語源・タップ可能例文・メモ追加） -->
+              ${isAnswered ? `
+                <div class="w-full mt-4 pt-4 border-t border-[#ffe4ef] text-left space-y-3.5 animate-card">
+                  
+                  <!-- 正誤フィードバックバッジ（4択・タイピング時） -->
+                  ${state.session.isCorrect !== null ? `
+                    <div class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-2xl text-xs font-black ${state.session.isCorrect ? 'bg-[#fdf2f8] text-[#db2777] border border-[#fbcfe8]' : 'bg-[#fff1f2] text-[#e11d48] border border-[#fecdd3]'}">
+                      <i data-lucide="${state.session.isCorrect ? 'sparkles' : 'alert-circle'}" class="w-4 h-4"></i>
+                      <span>${state.session.isCorrect ? 'すごい！大正解です♪' : `あなたの回答: ${escapeHtml(state.session.userAnswer || '(未入力)')}`}</span>
+                    </div>
+                  ` : ''}
+
+                  <!-- 正解エリア -->
+                  <div class="bg-[#ffeaf1] rounded-2xl p-3.5 text-center border border-[#ffd6e4]">
+                    <div class="flex items-center justify-center gap-2">
+                      <span class="text-[10px] font-black text-[#db2777]">${isFrontToBack ? '意味' : '韓国語（正解）'}</span>
+                      ${!isFrontToBack ? `
+                        <button onclick="speakText('${escapeAttr(word.front)}')" class="p-1 rounded-full bg-white text-[#f45d96] shadow-2xs">
+                          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      ` : ''}
+                    </div>
+                    <p class="text-xl font-black text-[#4a3540] mt-0.5">${escapeHtml(answerText)}</p>
+                    ${(!isFrontToBack && word.reading) ? `<p class="text-xs text-[#9e476b] font-bold mt-0.5">${escapeHtml(word.reading)}</p>` : ''}
+                  </div>
+
+                  <!-- 品詞・タグ -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${word.pos ? `<span class="text-[11px] font-bold bg-[#f3e8ff] text-[#7e22ce] px-2.5 py-1 rounded-full">${escapeHtml(word.pos)}</span>` : ''}
+                    ${(word.tags || []).map(t => `<span class="text-[11px] font-bold bg-[#fff5f8] border border-[#ffd6e4] text-[#9e476b] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')}
+                  </div>
+
+                  <!-- 例文（単語タップ辞書対応） -->
+                  ${word.example ? `
+                    <div class="bg-[#fff9fb] rounded-2xl p-3.5 space-y-1.5 border border-[#ffd6e4]">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-[#9e7386] flex items-center gap-1">
+                          <i data-lucide="mouse-pointer-click" class="w-3 h-3 text-[#f45d96]"></i>
+                          例文（単語タップで辞書表示）
+                        </span>
+                        <button onclick="speakText('${escapeAttr(word.example)}')" class="p-1.5 rounded-full bg-white hover:bg-[#ffeaf1] text-[#f45d96] border border-[#ffd6e4] transition">
+                          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </div>
+                      <p class="text-sm font-bold text-[#4a3540] leading-relaxed">
+                        ${renderInteractiveExample(word.example)}
+                      </p>
+                      ${word.exampleTranslation ? `<p class="text-xs text-[#7c5868] pt-0.5">${escapeHtml(word.exampleTranslation)}</p>` : ''}
+                    </div>
+                  ` : ''}
+
+                  <!-- 語源・解説 -->
+                  ${word.etymology ? `
+                    <div class="bg-[#fffbeb] rounded-2xl p-3 border border-[#fef3c7]">
+                      <span class="text-[10px] font-black text-[#b45309] flex items-center gap-1 mb-1">
+                        <i data-lucide="lightbulb" class="w-3 h-3"></i>
+                        語源・なりたち
+                      </span>
+                      <p class="text-xs text-[#5c4938] leading-relaxed">${escapeHtml(word.etymology)}</p>
+                    </div>
+                  ` : ''}
+
+                  <!-- 学習中フリーメモ欄 -->
+                  <div class="bg-[#fdf2f8] rounded-2xl p-3 border border-[#fbcfe8]">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[10px] font-black text-[#db2777] flex items-center gap-1">
+                        <i data-lucide="pencil-line" class="w-3 h-3"></i>
+                        マイメモ（覚え方・ニュアンスなど）
+                      </span>
+                      <button onclick="toggleStudyMemo()" class="text-[11px] font-bold text-[#db2777] underline">
+                        ${state.session.memoOpen ? '閉じる' : (word.memo ? '編集する' : '＋メモを書く')}
+                      </button>
+                    </div>
+
+                    ${state.session.memoOpen ? `
+                      <div class="space-y-2 mt-1">
+                        <textarea 
+                          id="study-memo-input"
+                          rows="2"
+                          placeholder="覚え方のコツや関連表現を自由にメモ..."
+                          class="w-full bg-white border border-[#f9a8d4] rounded-xl p-2 text-xs text-[#4a3540] focus:outline-none focus:border-[#f45d96]"
+                        >${escapeHtml(word.memo || '')}</textarea>
+                        <button onclick="saveStudyMemo('${word.id}')" class="w-full py-1.5 bg-[#f45d96] text-white text-xs font-bold rounded-full shadow-2xs">
+                          メモを保存
+                        </button>
+                      </div>
+                    ` : `
+                      <p class="text-xs text-[#6d4c5b] whitespace-pre-wrap">${word.memo ? escapeHtml(word.memo) : '<span class="text-[#b87a93] italic">まだメモはありません</span>'}</p>
+                    `}
+                  </div>
+
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- 下部アクションボタン（親指ゾーン） -->
+          <div class="pt-2">
+            ${!isAnswered ? `
+              ${(mode === 'card' || mode === 'listening') ? `
+                <button onclick="revealAnswer()" class="w-full py-4 bg-[#f45d96] hover:bg-[#e04882] text-white font-black rounded-full shadow-pink-btn transition active:scale-[0.98] text-base">
+                  答えを見る
+                </button>
+              ` : `
+                <button onclick="revealAnswer()" class="w-full py-3 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#9e476b] font-bold rounded-full text-xs transition">
+                  わからない（答えを見る）
+                </button>
+              `}
+            ` : `
+              <div class="grid grid-cols-2 gap-3">
+                <button onclick="handleEvaluation(false)" class="py-3.5 bg-[#fff1f2] hover:bg-[#ffe4e6] border-2 border-[#fecdd3] text-[#e11d48] font-black rounded-full transition active:scale-95 flex flex-col items-center justify-center">
+                  <span class="text-sm">不正解</span>
+                  <span class="text-[10px] font-bold opacity-80">最後にもう一度</span>
+                </button>
+                <button onclick="handleEvaluation(true)" class="py-3.5 bg-gradient-to-r from-[#ff7aa8] to-[#f45d96] text-white font-black rounded-full shadow-pink-btn transition active:scale-95 flex flex-col items-center justify-center">
+                  <span class="text-sm">正解！</span>
+                  <span class="text-[10px] font-bold opacity-90">次回: ${getNextIntervalLabel(word)}</span>
+                </button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleStudyMemo() {
+      state.session.memoOpen = !state.session.memoOpen;
+      render();
+    }
+
+    function saveStudyMemo(wordId) {
+      const textarea = document.getElementById('study-memo-input');
+      if (!textarea) return;
+      const wordInDb = state.words.find(w => w.id === wordId);
+      if (wordInDb) {
+        wordInDb.memo = textarea.value.trim();
+        saveWords();
+        showToast('メモを保存しました♪');
+      }
+      state.session.memoOpen = false;
+      render();
+    }
+
+    function revealAnswer() {
+      state.session.isAnswered = true;
+      render();
+    }
+
+    function submitChoice(index) {
+      const selected = state.session.choices[index];
+      state.session.userAnswer = selected.text;
+      state.session.isCorrect = selected.isCorrect;
+      state.session.isAnswered = true;
+      render();
+    }
+
+    function submitTyping(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('typing-input');
+      const val = (inputEl ? inputEl.value : '').trim();
+      const word = state.session.queue[state.session.currentIndex];
+      // 入力モードは常に「意味 → 韓国語単語」
+      const normVal = val.replace(/\s+/g, '');
+      const normTarget = (word.front || '').replace(/\s+/g, '');
+      const isCorrect = normVal.length > 0 && normVal === normTarget;
+
+      state.session.userAnswer = val;
+      state.session.isCorrect = isCorrect;
+      state.session.isAnswered = true;
+      render();
+    }
+
+    function getNextIntervalLabel(word) {
+      const nextIdx = Math.min((word.intervalIndex || 0) + 1, SRS_INTERVALS.length - 1);
+      const days = SRS_INTERVALS[nextIdx];
+      return days === 0 ? '今日中' : `${days}日後`;
+    }
+
+    // 2択評価とSRS更新処理
+    function handleEvaluation(isSuccess) {
+      const currentWord = state.session.queue[state.session.currentIndex];
+      const wordInDb = state.words.find(w => w.id === currentWord.id);
+
+      if (wordInDb) {
+        if (isSuccess) {
+          const nextIdx = Math.min((wordInDb.intervalIndex || 0) + 1, SRS_INTERVALS.length - 1);
+          const days = SRS_INTERVALS[nextIdx];
+          wordInDb.intervalIndex = nextIdx;
+          wordInDb.repetitions = (wordInDb.repetitions || 0) + 1;
+          wordInDb.nextReviewDate = Date.now() + days * 24 * 60 * 60 * 1000;
+          wordInDb.status = nextIdx >= 4 ? 'mastered' : 'learning';
+        } else {
+          wordInDb.intervalIndex = 0;
+          wordInDb.repetitions = 0;
+          wordInDb.nextReviewDate = Date.now();
+          wordInDb.status = 'learning';
+          state.session.queue.push({ ...wordInDb });
+        }
+        saveWords();
+      }
+
+      state.session.currentIndex++;
+      if (state.session.currentIndex < state.session.queue.length) {
+        prepareCurrentQuestion();
+      }
+      render();
+    }
+
+    // ==========================================
+    // 9. 例文タップ辞書機能
+    // ==========================================
+    function renderInteractiveExample(sentence) {
+      const parts = sentence.split(/(\[[^\]]+\]|\s+)/);
+      
+      return parts.map(part => {
+        if (!part || /^\s+$/.test(part)) {
+          return part;
+        }
+        const rawText = part.replace(/^\[|\]$/g, '');
+        const cleanKey = normalizeLookupKey(rawText);
+        if (!cleanKey) return escapeHtml(rawText);
+
+        const matched = findWordInDictionary(cleanKey);
+
+        return `<span onclick="lookupWord('${escapeAttr(rawText)}')" class="tappable-word ${matched ? 'registered' : ''}">${escapeHtml(rawText)}</span>`;
+      }).join('');
+    }
+
+    function normalizeLookupKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[.,!?;:"'()\[\]{}。、！？「」~～]/g, '')
+        .trim();
+    }
+
+    // 完全一致に加え、韓国語の活用語尾・助詞がついた形でも前方一致でヒットしやすくする
+    function findWordInDictionary(cleanKey) {
+      if (!cleanKey) return null;
+      // 1. 完全一致
+      const exact = state.words.find(w => normalizeLookupKey(w.front) === cleanKey);
+      if (exact) return exact;
+
+      // 2. 活用形（例: 설레요 -> 설레다, 마음에 -> 마음, 여행을 -> 여행, 따뜻한 -> 따뜻하다）の簡易語幹マッチ
+      if (cleanKey.length >= 2) {
+        const stemMatch = state.words.find(w => {
+          const base = normalizeLookupKey(w.front).replace(/다$/, '');
+          return base.length >= 2 && cleanKey.startsWith(base);
+        });
+        if (stemMatch) return stemMatch;
+      }
+      return null;
+    }
+
+    function lookupWord(rawWord) {
+      const key = normalizeLookupKey(rawWord);
+      const found = findWordInDictionary(key);
+
+      const modal = document.getElementById('dict-modal');
+      const content = document.getElementById('dict-modal-content');
+
+      if (found) {
+        content.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold text-[#db2777] bg-[#ffeaf1] px-2.5 py-0.5 rounded-full">${escapeHtml(found.genre || '単語帳')}</span>
+                <h3 class="text-2xl font-black text-[#4a3540] mt-1 flex items-center gap-2">
+                  ${escapeHtml(found.front)}
+                  <button onclick="speakText('${escapeAttr(found.front)}')" class="p-1.5 rounded-full bg-[#ffeaf1] text-[#f45d96]">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                </h3>
+                ${found.reading ? `<p class="text-xs font-bold text-[#9e7386]">${escapeHtml(found.reading)}</p>` : ''}
+              </div>
+              ${found.pos ? `<span class="text-[11px] font-bold bg-[#f3e8ff] text-[#7e22ce] px-2.5 py-1 rounded-full shrink-0">${escapeHtml(found.pos)}</span>` : ''}
+            </div>
+
+            <div class="bg-[#fff5f8] border border-[#ffd6e4] p-3.5 rounded-2xl">
+              <p class="text-base font-black text-[#4a3540]">${escapeHtml(found.back)}</p>
+            </div>
+
+            ${found.etymology ? `
+              <div class="text-xs text-[#5c4938] bg-[#fffbeb] p-3 rounded-2xl border border-[#fef3c7]">
+                <strong class="text-[#b45309] block mb-0.5">語源・なりたち：</strong>
+                ${escapeHtml(found.etymology)}
+              </div>
+            ` : ''}
+
+            ${found.memo ? `
+              <div class="text-xs text-[#6d4c5b] bg-[#fdf2f8] p-3 rounded-2xl border border-[#fbcfe8]">
+                <strong class="text-[#db2777] block mb-0.5">マイメモ：</strong>
+                ${escapeHtml(found.memo)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        content.innerHTML = `
+          <div class="py-4 text-center space-y-2">
+            <div class="w-12 h-12 rounded-full bg-[#ffeaf1] text-[#f45d96] flex items-center justify-center mx-auto">
+              <i data-lucide="search-x" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-black text-[#4a3540]">「${escapeHtml(rawWord)}」</h3>
+            <p class="text-xs font-bold text-[#9e7386]">マイ単語帳にはまだ未登録の単語です</p>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeDictModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('dict-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 10. 単語帳一覧 & 全情報詳細モーダル（フリーメモ編集付）
+    // ==========================================
+    function renderWordsView() {
+      const genres = ['ALL', ...new Set(state.words.map(w => w.genre).filter(Boolean))];
+      const query = state.wordListFilter.search.toLowerCase();
+
+      const filtered = state.words.filter(w => {
+        if (state.wordListFilter.genre !== 'ALL' && w.genre !== state.wordListFilter.genre) return false;
+        if (query) {
+          const matchFront = (w.front || '').toLowerCase().includes(query);
+          const matchBack = (w.back || '').toLowerCase().includes(query);
+          const matchMemo = (w.memo || '').toLowerCase().includes(query);
+          const matchTag = (w.tags || []).some(t => t.toLowerCase().includes(query));
+          return matchFront || matchBack || matchMemo || matchTag;
+        }
+        return true;
+      });
+
+      const statusBadge = {
+        new: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff5f8] border border-[#ffd6e4] text-[#9e7386]">未学習</span>',
+        learning: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fff7ed] border border-[#ffedd5] text-[#ea580c]">学習中</span>',
+        mastered: '<span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#fdf2f8] border border-[#fbcfe8] text-[#db2777]">習得済</span>'
+      };
+
+      return `
+        <div class="space-y-3.5 animate-card">
+          <!-- 検索バー -->
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-[#b87a93] absolute left-4 top-1/2 -translate-y-1/2"></i>
+            <input 
+              type="text" 
+              value="${escapeHtml(state.wordListFilter.search)}"
+              oninput="updateWordSearch(this.value)"
+              placeholder="韓国語・意味・メモ・タグで検索..." 
+              class="w-full bg-white border border-[#ffd6e4] rounded-full pl-10 pr-4 py-2.5 text-sm font-medium focus:outline-none focus:border-[#f45d96]"
+            >
+          </div>
+
+          <!-- ジャンル横スクロールタブ -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${genres.map(g => `
+              <button onclick="updateWordListGenre('${escapeAttr(g)}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${state.wordListFilter.genre === g ? 'bg-[#f45d96] text-white shadow-xs' : 'bg-white text-[#9e476b] border border-[#ffd6e4]'}">
+                ${g === 'ALL' ? 'すべて' : escapeHtml(g)}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] font-bold text-[#9e7386] px-1">
+            <span>表示中: ${filtered.length} 語</span>
+            <span>タップで全詳細＆メモ編集</span>
+          </div>
+
+          <!-- 単語カードリスト -->
+          <div class="space-y-2.5">
+            ${filtered.length === 0 ? `
+              <div class="text-center py-12 bg-white rounded-3xl border border-[#ffd6e4]">
+                <p class="text-sm font-bold text-[#b87a93]">該当する単語が見つかりません</p>
+              </div>
+            ` : filtered.map(w => `
+              <div onclick="openDetailModal('${w.id}')" class="bg-white rounded-3xl p-4 shadow-pink-soft border border-[#ffd6e4] hover:border-[#f45d96] transition cursor-pointer active:scale-[0.99] space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-black text-base text-[#4a3540]">${escapeHtml(w.front)}</h3>
+                      <button onclick="event.stopPropagation(); speakText('${escapeAttr(w.front)}')" class="p-1 rounded-full bg-[#ffeaf1] text-[#f45d96] hover:bg-[#ffd6e4]">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                      ${w.memo ? `<span class="text-[10px] font-bold bg-[#fdf2f8] text-[#db2777] px-2 py-0.5 rounded-full flex items-center gap-0.5"><i data-lucide="sticky-note" class="w-2.5 h-2.5"></i>メモあり</span>` : ''}
+                    </div>
+                    <p class="text-sm text-[#6d4c5b] font-bold mt-0.5">${escapeHtml(w.back)}</p>
+                  </div>
+                  <div class="flex flex-col items-end gap-1.5 shrink-0">
+                    ${statusBadge[w.status] || statusBadge.new}
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span class="text-[10px] bg-[#ffeaf1] text-[#db2777] font-bold px-2.5 py-0.5 rounded-full">${escapeHtml(w.genre || '未分類')}</span>
+                  ${w.pos ? `<span class="text-[10px] bg-[#f3e8ff] text-[#7e22ce] font-bold px-2 py-0.5 rounded-full">${escapeHtml(w.pos)}</span>` : ''}
+                  ${(w.tags || []).map(t => `<span class="text-[10px] bg-[#fff5f8] text-[#9e7386] px-2 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openDetailModal(wordId) {
+      const word = state.words.find(w => w.id === wordId);
+      if (!word) return;
+
+      const statusLabel = {
+        new: '未学習',
+        learning: '学習中',
+        mastered: '習得済み'
+      }[word.status] || '未学習';
+
+      const nextReviewStr = word.nextReviewDate
+        ? new Date(word.nextReviewDate).toLocaleString('ja-JP', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : '未設定';
+
+      const modal = document.getElementById('detail-modal');
+      const content = document.getElementById('detail-modal-content');
+
+      content.innerHTML = `
+        <!-- メイン単語ヘッダーカード -->
+        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] shadow-pink-soft space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold bg-[#ffeaf1] text-[#db2777] px-3 py-0.5 rounded-full">${escapeHtml(word.genre || '未分類')}</span>
+            <span class="text-[11px] font-bold text-[#9e7386]">状態: <strong class="text-[#db2777]">${statusLabel}</strong></span>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <h2 class="text-2xl font-black text-[#4a3540]">${escapeHtml(word.front)}</h2>
+              ${word.reading ? `<p class="text-xs font-bold text-[#9e7386] mt-0.5">${escapeHtml(word.reading)}</p>` : ''}
+            </div>
+            <button onclick="speakText('${escapeAttr(word.front)}')" class="w-11 h-11 rounded-full bg-gradient-to-tr from-[#ff85b3] to-[#f45d96] text-white flex items-center justify-center shadow-pink-btn active:scale-90">
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div class="bg-[#fff5f8] rounded-2xl p-3 border border-[#ffe4ef]">
+            <span class="text-[10px] font-bold text-[#b87a93] block">意味</span>
+            <p class="text-base font-black text-[#4a3540]">${escapeHtml(word.back)}</p>
+          </div>
+        </div>
+
+        <!-- 品詞・活用区分 & タグ -->
+        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] space-y-2.5">
+          <div>
+            <span class="text-[10px] font-bold text-[#9e7386] block mb-1">品詞・活用区分</span>
+            <p class="text-xs font-bold text-[#7e22ce] bg-[#f3e8ff] px-3 py-1.5 rounded-xl inline-block">
+              ${escapeHtml(word.pos || '未設定')}
+            </p>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-[#9e7386] block mb-1">タグ</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${(word.tags && word.tags.length > 0)
+                ? word.tags.map(t => `<span class="text-xs font-bold bg-[#ffeaf1] text-[#db2777] px-2.5 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join('')
+                : '<span class="text-xs text-[#b87a93]">なし</span>'
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- 例文＆訳（タップ辞書対応） -->
+        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold text-[#9e7386] flex items-center gap-1">
+              <i data-lucide="message-circle-heart" class="w-3.5 h-3.5 text-[#f45d96]"></i>
+              例文（単語タップで辞書検索）
+            </span>
+            ${word.example ? `
+              <button onclick="speakText('${escapeAttr(word.example)}')" class="p-1.5 rounded-full bg-[#ffeaf1] text-[#f45d96]">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            ` : ''}
+          </div>
+          ${word.example ? `
+            <p class="text-sm font-bold text-[#4a3540] leading-relaxed">${renderInteractiveExample(word.example)}</p>
+            <p class="text-xs text-[#7c5868]">${escapeHtml(word.exampleTranslation || '')}</p>
+          ` : '<p class="text-xs text-[#b87a93]">例文は登録されていません</p>'}
+        </div>
+
+        <!-- 語源・なりたち -->
+        <div class="bg-[#fffbeb] rounded-3xl p-4 border border-[#fef3c7] space-y-1">
+          <span class="text-[10px] font-black text-[#b45309] flex items-center gap-1">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i>
+            語源・なりたち
+          </span>
+          <p class="text-xs text-[#5c4938] leading-relaxed">${escapeHtml(word.etymology || '語源情報はありません')}</p>
+        </div>
+
+        <!-- フリーメモ編集エリア -->
+        <div class="bg-white rounded-3xl p-4 border-2 border-[#f9a8d4] space-y-2">
+          <label class="text-xs font-black text-[#db2777] flex items-center gap-1">
+            <i data-lucide="pencil-line" class="w-3.5 h-3.5"></i>
+            フリーメモ（自由に入力・保存できます）
+          </label>
+          <textarea 
+            id="detail-memo-textarea"
+            rows="3"
+            placeholder="覚え方、ドラマで聞いたフレーズ、発音の注意点などを自由に書き込めます♪"
+            class="w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl p-3 text-xs text-[#4a3540] focus:outline-none focus:border-[#f45d96]"
+          >${escapeHtml(word.memo || '')}</textarea>
+          <button onclick="saveDetailMemo('${word.id}')" class="w-full py-2.5 bg-[#f45d96] hover:bg-[#e04882] text-white font-bold rounded-full text-xs shadow-pink-btn transition active:scale-95">
+            メモを保存する
+          </button>
+        </div>
+
+        <!-- 学習ステータス＆削除 -->
+        <div class="bg-white rounded-3xl p-4 border border-[#ffd6e4] flex items-center justify-between text-[11px] text-[#9e7386]">
+          <div>
+            <p>連続正解: <strong class="text-[#4a3540]">${word.repetitions || 0}回</strong> / 間隔段階: <strong class="text-[#4a3540]">Lv.${word.intervalIndex || 0}</strong></p>
+            <p class="mt-0.5">次回復習目安: <strong class="text-[#4a3540]">${nextReviewStr}</strong></p>
+          </div>
+          <button onclick="deleteWordFromDetail('${word.id}')" class="px-3 py-1.5 rounded-full bg-[#fff1f2] text-[#e11d48] font-bold flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>削除
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function saveDetailMemo(wordId) {
+      const textarea = document.getElementById('detail-memo-textarea');
+      if (!textarea) return;
+      const word = state.words.find(w => w.id === wordId);
+      if (word) {
+        word.memo = textarea.value.trim();
+        saveWords();
+        showToast('メモを保存しました♪');
+        render();
+      }
+    }
+
+    function deleteWordFromDetail(wordId) {
+      state.words = state.words.filter(w => w.id !== wordId);
+      saveWords();
+      closeDetailModal();
+      showToast('単語を削除しました');
+      render();
+    }
+
+    function closeDetailModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateWordSearch(val) {
+      state.wordListFilter.search = val;
+      render();
+      const input = document.querySelector('#main-content input[type="text"]');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function updateWordListGenre(genre) {
+      state.wordListFilter.genre = genre;
+      render();
+    }
+
+    // ==========================================
+    // 11. 音声設定モーダル
+    // ==========================================
+    function openVoiceModal() {
+      const modal = document.getElementById('voice-modal');
+      const content = document.getElementById('voice-modal-content');
+      const voices = state.tts.voices;
+
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
+              <i data-lucide="volume-2" class="w-4 h-4 text-[#f45d96]"></i>
+              韓国語音声（TTS）設定
+            </h3>
+            <button onclick="speakText('안녕하세요! 오늘도 같이 열심히 공부해요.')" class="text-xs font-bold bg-[#ffeaf1] text-[#db2777] px-3 py-1.5 rounded-full flex items-center gap-1 active:scale-95">
+              <i data-lucide="play" class="w-3 h-3 fill-current"></i>テスト再生
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#9e7386] mb-1.5">使用する音声エンジン（「Google 한국의」推奨）</label>
+            <select onchange="changeSelectedVoice(this.value)" class="w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl px-3.5 py-2.5 text-xs font-bold text-[#4a3540] focus:outline-none focus:border-[#f45d96]">
+              ${voices.length === 0 ? '<option value="">標準韓国語音声 (ko-KR)</option>' : voices.map(v => `
+                <option value="${escapeAttr(v.voiceURI)}" ${v.voiceURI === state.tts.selectedVoiceURI ? 'selected' : ''}>
+                  ${escapeHtml(v.name)} (${escapeHtml(v.lang)})
+                </option>
+              `).join('')}
+            </select>
+            <p class="text-[10px] text-[#b87a93] mt-1">※ChromeやAndroid端末では「Google 한국의」が自動で優先選択されます。</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#9e7386] mb-1.5">読み上げスピード: <span class="text-[#db2777]">${state.tts.rate}x</span></label>
+            <div class="grid grid-cols-4 gap-1.5">
+              ${[0.75, 0.95, 1.1, 1.25].map(r => `
+                <button onclick="changeSpeechRate(${r})" class="py-2 rounded-full text-xs font-bold transition ${state.tts.rate === r ? 'bg-[#f45d96] text-white' : 'bg-[#fff5f8] border border-[#ffd6e4] text-[#9e476b]'}">
+                  ${r === 0.95 ? '標準(0.95)' : r + 'x'}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function changeSelectedVoice(uri) {
+      state.tts.selectedVoiceURI = uri;
+      saveSettings();
+      updateVoiceBadge();
+      speakText('안녕하세요');
+    }
+
+    function changeSpeechRate(rate) {
+      state.tts.rate = rate;
+      saveSettings();
+      updateVoiceBadge();
+      openVoiceModal();
+      speakText('안녕하세요');
+    }
+
+    function closeVoiceModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      const modal = document.getElementById('voice-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==========================================
+    // 12. インポート・エクスポート画面
+    // ==========================================
+    function renderImportView() {
+      return `
+        <div class="space-y-4 animate-card">
+          <!-- インポートカード -->
+          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] space-y-4">
+            <div>
+              <h2 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
+                <i data-lucide="upload" class="w-4 h-4 text-[#f45d96]"></i>
+                韓国語単語のインポート
+              </h2>
+              <p class="text-xs text-[#9e7386] mt-0.5">JSON形式 または TSV/CSV形式（メモ列も対応）で一括追加</p>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="copySampleFormat('json')" class="flex-1 py-2 px-3 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#db2777] rounded-full text-xs font-bold transition flex items-center justify-center gap-1">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                JSON見本を貼付
+              </button>
+              <button onclick="copySampleFormat('tsv')" class="flex-1 py-2 px-3 bg-[#f3e8ff] hover:bg-[#e9d5ff] text-[#7e22ce] rounded-full text-xs font-bold transition flex items-center justify-center gap-1">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                TSV見本を貼付
+              </button>
+            </div>
+
+            <div>
+              <label class="w-full py-2.5 px-4 border-2 border-dashed border-[#f9a8d4] bg-[#fff9fb] rounded-2xl text-xs font-bold text-[#9e476b] hover:bg-[#ffeaf1] cursor-pointer flex items-center justify-center gap-2 transition">
+                <i data-lucide="file-up" class="w-4 h-4 text-[#f45d96]"></i>
+                <span>ファイルを選択 (.json / .csv / .tsv / .txt)</span>
+                <input type="file" accept=".json,.csv,.tsv,.txt" onchange="handleFileUpload(event)" class="hidden">
+              </label>
+            </div>
+
+            <textarea 
+              id="import-textarea" 
+              rows="5" 
+              placeholder="ここにJSON配列、またはタブ/カンマ区切りテキストを貼り付けてください..."
+              class="w-full bg-[#fff5f8] border border-[#ffd6e4] rounded-2xl p-3 text-xs font-mono text-[#4a3540] focus:outline-none focus:border-[#f45d96]"
+            ></textarea>
+
+            <button onclick="executeImport()" class="w-full py-3.5 bg-[#f45d96] hover:bg-[#e04882] text-white font-black rounded-full text-sm shadow-pink-btn transition active:scale-95">
+              単語をインポートする
+            </button>
+          </div>
+
+          <!-- エクスポート・バックアップカード -->
+          <div class="bg-white rounded-3xl p-5 shadow-pink-soft border border-[#ffd6e4] space-y-3">
+            <h2 class="text-base font-black text-[#4a3540] flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4 text-[#f45d96]"></i>
+              バックアップ＆サンプル再読込
+            </h2>
+            <p class="text-xs text-[#9e7386]">メモや学習履歴を含む全データをJSONで書き出しできます。</p>
+            
+            <button onclick="exportData()" class="w-full py-3 bg-[#4a3540] hover:bg-[#36252e] text-white font-bold rounded-full text-xs transition flex items-center justify-center gap-2">
+              <i data-lucide="hard-drive-download" class="w-4 h-4 text-[#ff9ec1]"></i>
+              全データをJSONでダウンロード
+            </button>
+
+            <button onclick="resetToSample()" class="w-full py-2.5 bg-[#ffeaf1] hover:bg-[#ffd6e4] text-[#db2777] font-bold rounded-full text-xs transition">
+              韓国語サンプル12語にリセットする
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function copySampleFormat(type) {
+      const textarea = document.getElementById('import-textarea');
+      if (!textarea) return;
+
+      if (type === 'json') {
+        const sample = [
+          {
+            front: "행복하다",
+            back: "幸せだ、幸福だ",
+            reading: "ヘンボッカダ",
+            genre: "感情・形容詞",
+            tags: ["形容詞", "基本", "ポジティブ"],
+            pos: "形容詞 (해요体: 행복해요)",
+            etymology: "漢字語「幸福（행복）」＋하다。",
+            example: "가족과 함께 있어서 정말 행복해요.",
+            exampleTranslation: "家族と一緒にいて本当に幸せです。",
+            memo: "パッチムㄱ＋ㅎで激音化して『ヘンボッカダ』と発音！",
+            lang: "ko-KR"
+          }
+        ];
+        textarea.value = JSON.stringify(sample, null, 2);
+      } else {
+        // TSV形式: front \t back \t reading \t genre \t tags \t pos \t etymology \t example \t exampleTranslation \t memo
+        textarea.value = "감사하다\t感謝する、ありがたい\tカムサハダ\t日常会話\t動詞,挨拶\t動詞 (감사합니다)\t漢字語「感謝」＋하다\t진심으로 감사합니다.\t心から感謝いたします。\t丁寧な感謝の定番表現";
+      }
+      showToast('サンプルフォーマットを貼り付けました♪');
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const textarea = document.getElementById('import-textarea');
+        if (textarea) textarea.value = e.target.result;
+        showToast('ファイルを読み込みました');
+      };
+      reader.readAsText(file);
+    }
+
+    function executeImport() {
+      const textarea = document.getElementById('import-textarea');
+      const raw = (textarea ? textarea.value : '').trim();
+      if (!raw) {
+        showToast('インポートするデータを入力してください');
+        return;
+      }
+
+      let importedItems = [];
+
+      try {
+        if (raw.startsWith('[') || raw.startsWith('{')) {
+          const parsed = JSON.parse(raw);
+          const arr = Array.isArray(parsed) ? parsed : [parsed];
+          importedItems = arr.map(item => normalizeImportedWord(item));
+        } else {
+          const lines = raw.split(/\r?\n/).filter(line => line.trim());
+          importedItems = lines.map(line => {
+            const delimiter = line.includes('\t') ? '\t' : ',';
+            const cols = line.split(delimiter).map(c => c.trim());
+            return normalizeImportedWord({
+              front: cols[0] || '',
+              back: cols[1] || '',
+              reading: cols[2] || '',
+              genre: cols[3] || '韓国語・追加',
+              tags: cols[4] ? cols[4].split(/[、,]/).map(t => t.trim()).filter(Boolean) : [],
+              pos: cols[5] || '',
+              etymology: cols[6] || '',
+              example: cols[7] || '',
+              exampleTranslation: cols[8] || '',
+              memo: cols[9] || '',
+              lang: 'ko-KR'
+            });
+          });
+        }
+
+        const validItems = importedItems.filter(w => w.front && w.back);
+        if (validItems.length === 0) {
+          showToast('有効な単語データが見つかりませんでした');
+          return;
+        }
+
+        state.words = [...validItems, ...state.words];
+        saveWords();
+        textarea.value = '';
+        showToast(`${validItems.length} 語の韓国語単語を追加しました！`);
+        switchTab('words');
+      } catch (err) {
+        showToast('データの形式が正しくありません');
+      }
+    }
+
+    function normalizeImportedWord(item) {
+      return {
+        id: item.id || ('ko_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
+        front: String(item.front || '').trim(),
+        back: String(item.back || '').trim(),
+        reading: String(item.reading || '').trim(),
+        genre: String(item.genre || '韓国語・追加').trim(),
+        tags: Array.isArray(item.tags) ? item.tags : (item.tags ? String(item.tags).split(',').map(s => s.trim()) : []),
+        pos: String(item.pos || '').trim(),
+        etymology: String(item.etymology || '').trim(),
+        example: String(item.example || '').trim(),
+        exampleTranslation: String(item.exampleTranslation || '').trim(),
+        memo: String(item.memo || '').trim(),
+        lang: 'ko-KR',
+        status: item.status || 'new',
+        intervalIndex: typeof item.intervalIndex === 'number' ? item.intervalIndex : 0,
+        repetitions: typeof item.repetitions === 'number' ? item.repetitions : 0,
+        nextReviewDate: typeof item.nextReviewDate === 'number' ? item.nextReviewDate : Date.now()
+      };
+    }
+
+    function exportData() {
+      const dataStr = JSON.stringify(state.words, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kotoba_momo_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('バックアップをダウンロードしました♪');
+    }
+
+    function resetToSample() {
+      state.words = JSON.parse(JSON.stringify(SAMPLE_WORDS));
+      saveWords();
+      showToast('韓国語サンプル12語にリセットしました♪');
+      switchTab('home');
+    }
+
+    // ==========================================
+    // 13. ユーティリティ関数
+    // ==========================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function escapeAttr(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;');
+    }
+
+    // 起動処理
+    window.addEventListener('DOMContentLoaded', () => {
+      initData();
+      initTTS();
+      render();
+    });
+  </script>
+</body>
+</html>
